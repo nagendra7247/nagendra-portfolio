@@ -35,7 +35,7 @@ dependencies:
   google_fonts: ^6.2.1
   url_launcher: ^6.3.0
   flutter_svg: ^2.0.10+1
-  font_awesome_flutter: ^10.8.0
+  font_awesome_flutter: ^11.0.0
 
 dev_dependencies:
   flutter_test:
