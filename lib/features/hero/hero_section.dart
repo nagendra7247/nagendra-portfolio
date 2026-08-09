@@ -27,8 +27,8 @@ class HeroSection extends StatelessWidget {
             padding: EdgeInsets.only(
               left: horizontalPadding,
               right: horizontalPadding,
-              top: width > 768 ? 180 : 140,
-              bottom: 100,
+              top: width > 768 ? 140 : 100,
+              bottom: width > 768 ? 80 : 60,
             ),
             child: Center(
               child: ConstrainedBox(
@@ -41,7 +41,7 @@ class HeroSection extends StatelessWidget {
                             flex: 55,
                             child: _buildContent(context, isCentered: false),
                           ),
-                          const SizedBox(width: 80),
+                          const SizedBox(width: 64),
                           Expanded(
                             flex: 45,
                             child: _buildVisual(context),
@@ -51,7 +51,7 @@ class HeroSection extends StatelessWidget {
                     : Column(
                         children: [
                           _buildContent(context, isCentered: true),
-                          const SizedBox(height: 80),
+                          const SizedBox(height: 56),
                           _buildVisual(context),
                         ],
                       ),
@@ -61,7 +61,7 @@ class HeroSection extends StatelessWidget {
           // Scroll Indicator
           if (width > 768)
             Padding(
-              padding: const EdgeInsets.only(bottom: 60),
+              padding: const EdgeInsets.only(bottom: 48),
               child: _buildScrollIndicator(),
             ),
         ],
@@ -78,11 +78,11 @@ class HeroSection extends StatelessWidget {
       children: [
         // Status Badge
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
           decoration: BoxDecoration(
             color: AppColors.white,
             borderRadius: BorderRadius.circular(4),
-            border: Border.all(color: AppColors.accent.withValues(alpha: 0.2)),
+            border: Border.all(color: AppColors.accent.withValues(alpha: 0.15)),
             boxShadow: [
               BoxShadow(
                 color: AppColors.primaryDark.withValues(alpha: 0.02),
@@ -95,58 +95,58 @@ class HeroSection extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Container(
-                width: 8,
-                height: 8,
+                width: 6,
+                height: 6,
                 decoration: const BoxDecoration(
                   color: AppColors.accent,
                   shape: BoxShape.circle,
                 ),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 10),
               Text(
                 "AVAILABLE FOR FREELANCE / COLLABORATION",
                 style: AppTextStyles.body(
                   fontSize: 10,
                   fontWeight: FontWeight.bold,
                   color: AppColors.accent,
-                ).copyWith(letterSpacing: 1.5),
+                ).copyWith(letterSpacing: 1.2),
               ),
             ],
           ),
         ),
-        const SizedBox(height: 40),
+        const SizedBox(height: 24),
         // Name
         Text(
           PortfolioData.name,
           style: AppTextStyles.heroHeading(context),
           textAlign: textAlign,
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 8),
         // Title
         Text(
           PortfolioData.title.toUpperCase(),
           style: AppTextStyles.subHeading(context, color: AppColors.accent).copyWith(
-            letterSpacing: 4.0,
-            fontSize: 14,
+            letterSpacing: 3.0,
+            fontSize: 13,
             fontWeight: FontWeight.bold,
           ),
           textAlign: textAlign,
         ),
-        const SizedBox(height: 32),
+        const SizedBox(height: 24),
         // Description
         ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 600),
+          constraints: const BoxConstraints(maxWidth: 580),
           child: Text(
             PortfolioData.heroDescription,
-            style: AppTextStyles.body(fontSize: 20, color: AppColors.textSecondary),
+            style: AppTextStyles.body(fontSize: 18, color: AppColors.textSecondary),
             textAlign: textAlign,
           ),
         ),
-        const SizedBox(height: 60),
+        const SizedBox(height: 40),
         // CTA Buttons
         Wrap(
-          spacing: 20,
-          runSpacing: 20,
+          spacing: 16,
+          runSpacing: 16,
           alignment: isCentered ? WrapAlignment.center : WrapAlignment.start,
           children: [
             _primaryButton("VIEW MY WORK", onViewWorkTap ?? () {}),
@@ -159,7 +159,7 @@ class HeroSection extends StatelessWidget {
 
   Widget _buildVisual(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
-    final size = width > 1200 ? 450.0 : (width > 768 ? 400.0 : 320.0);
+    final size = width > 1200 ? 420.0 : (width > 768 ? 380.0 : 300.0);
 
     return Stack(
       alignment: Alignment.center,
@@ -173,45 +173,30 @@ class HeroSection extends StatelessWidget {
             borderRadius: BorderRadius.circular(size * 0.1),
           ),
         ),
-        // Decorative lines
-        Positioned(
-          top: -20,
-          right: -20,
-          child: Container(
-            width: 100,
-            height: 100,
-            decoration: BoxDecoration(
-              border: Border(
-                top: BorderSide(color: AppColors.accent.withValues(alpha: 0.3), width: 1),
-                right: BorderSide(color: AppColors.accent.withValues(alpha: 0.3), width: 1),
-              ),
-            ),
-          ),
-        ),
         // Profile Image
         Container(
           width: size * 0.9,
           height: size * 1.1,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(size * 0.05),
-            border: Border.all(color: AppColors.white, width: 8),
+            border: Border.all(color: AppColors.white, width: 6),
             boxShadow: [
               BoxShadow(
                 color: AppColors.primaryDark.withValues(alpha: 0.1),
-                blurRadius: 40,
-                offset: const Offset(0, 20),
+                blurRadius: 32,
+                offset: const Offset(0, 16),
               ),
             ],
           ),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(size * 0.05 - 8),
+            borderRadius: BorderRadius.circular(size * 0.05 - 6),
             child: Image.asset(
               PortfolioData.profileImage,
               fit: BoxFit.cover,
               errorBuilder: (context, error, stackTrace) {
                 return Container(
                   color: AppColors.secondaryBackground,
-                  child: const Icon(Icons.person_outline, size: 80, color: AppColors.accent),
+                  child: const Icon(Icons.person_outline, size: 64, color: AppColors.accent),
                 );
               },
             ),
@@ -227,13 +212,13 @@ class HeroSection extends StatelessWidget {
         Text(
           "SCROLL",
           style: AppTextStyles.body(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.textSecondary)
-              .copyWith(letterSpacing: 2.0),
+              .copyWith(letterSpacing: 1.5),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 12),
         Container(
           width: 1,
-          height: 60,
-          color: AppColors.primaryDark.withValues(alpha: 0.2),
+          height: 48,
+          color: AppColors.primaryDark.withValues(alpha: 0.15),
         ),
       ],
     );
@@ -245,7 +230,7 @@ class HeroSection extends StatelessWidget {
       style: ElevatedButton.styleFrom(
         backgroundColor: AppColors.primaryDark,
         foregroundColor: AppColors.white,
-        padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 30),
+        padding: const EdgeInsets.symmetric(horizontal: 36, vertical: 24),
         elevation: 0,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
       ),
@@ -259,7 +244,7 @@ class HeroSection extends StatelessWidget {
       style: OutlinedButton.styleFrom(
         foregroundColor: AppColors.primaryDark,
         side: const BorderSide(color: AppColors.primaryDark, width: 1.5),
-        padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 30),
+        padding: const EdgeInsets.symmetric(horizontal: 36, vertical: 24),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
       ),
       child: Text(text, style: AppTextStyles.button(color: AppColors.primaryDark)),

@@ -16,7 +16,7 @@ class ExperienceSection extends StatelessWidget {
       color: AppColors.secondaryBackground,
       padding: EdgeInsets.symmetric(
         horizontal: width >= 768 ? 80.0 : 24.0,
-        vertical: 120,
+        vertical: width >= 1024 ? 80 : (width >= 768 ? 64 : 56),
       ),
       child: Center(
         child: ConstrainedBox(
@@ -27,7 +27,7 @@ class ExperienceSection extends StatelessWidget {
                 title: "PROFESSIONAL EXPERIENCE",
                 subtitle: "My technical journey building production-grade Flutter applications.",
               ),
-              const SizedBox(height: 100),
+              const SizedBox(height: 72),
               ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 800),
                 child: Column(
@@ -54,8 +54,8 @@ class ExperienceSection extends StatelessWidget {
           Column(
             children: [
               Container(
-                width: 12,
-                height: 12,
+                width: 10,
+                height: 10,
                 decoration: BoxDecoration(
                   color: isCurrent ? AppColors.accent : AppColors.secondaryBackground,
                   shape: BoxShape.circle,
@@ -65,44 +65,44 @@ class ExperienceSection extends StatelessWidget {
               Expanded(
                 child: Container(
                   width: 1,
-                  color: AppColors.accent.withValues(alpha: 0.3),
+                  color: AppColors.accent.withValues(alpha: 0.25),
                 ),
               ),
             ],
           ),
-          const SizedBox(width: 40),
+          const SizedBox(width: 32),
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.only(bottom: 80),
+              padding: const EdgeInsets.only(bottom: 48),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     exp.period.toUpperCase(),
                     style: AppTextStyles.body(
-                      fontSize: 12,
+                      fontSize: 11,
                       fontWeight: FontWeight.bold,
                       color: AppColors.accent,
-                    ).copyWith(letterSpacing: 1.5),
+                    ).copyWith(letterSpacing: 1.2),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 12),
                   Text(
                     exp.title,
-                    style: AppTextStyles.heading(context, fontSize: 22),
+                    style: AppTextStyles.heading(context, fontSize: 20),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 4),
                   Text(
                     exp.company,
                     style: AppTextStyles.body(
-                      fontSize: 16,
+                      fontSize: 15,
                       fontWeight: FontWeight.w600,
                       color: AppColors.textPrimary,
                     ),
                   ),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 16),
                   Text(
                     exp.description,
-                    style: AppTextStyles.body(),
+                    style: AppTextStyles.body(fontSize: 15),
                   ),
                 ],
               ),

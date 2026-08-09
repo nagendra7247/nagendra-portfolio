@@ -31,20 +31,20 @@ class _ProjectsSectionState extends State<ProjectsSection> {
       color: AppColors.primaryBackground,
       padding: EdgeInsets.symmetric(
         horizontal: width >= 768 ? 80.0 : 24.0,
-        vertical: 120,
+        vertical: width >= 1024 ? 80 : (width >= 768 ? 64 : 56),
       ),
       child: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1200),
+          constraints: const BoxConstraints(maxWidth: 1300),
           child: Column(
             children: [
               const SectionTitle(
                 title: "SELECTED WORK",
                 subtitle: "A collection of digital products built with thoughtful precision.",
               ),
-              const SizedBox(height: 60),
+              const SizedBox(height: 48),
               _buildFilters(),
-              const SizedBox(height: 80),
+              const SizedBox(height: 56),
               _buildProjectGrid(filteredProjects),
             ],
           ),
@@ -63,7 +63,7 @@ class _ProjectsSectionState extends State<ProjectsSection> {
         return InkWell(
           onTap: () => setState(() => _selectedFilter = filter),
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
             decoration: BoxDecoration(
               color: isSelected ? AppColors.primaryDark : AppColors.white,
               borderRadius: BorderRadius.circular(4),
@@ -75,10 +75,10 @@ class _ProjectsSectionState extends State<ProjectsSection> {
             child: Text(
               filter.toUpperCase(),
               style: AppTextStyles.body(
-                fontSize: 11,
+                fontSize: 10,
                 fontWeight: FontWeight.bold,
                 color: isSelected ? AppColors.white : AppColors.textSecondary,
-              ).copyWith(letterSpacing: 1.5),
+              ).copyWith(letterSpacing: 1.2),
             ),
           ),
         );
@@ -91,7 +91,7 @@ class _ProjectsSectionState extends State<ProjectsSection> {
       builder: (context, constraints) {
         final width = constraints.maxWidth;
         final crossAxisCount = width > 900 ? 2 : 1;
-        final spacing = 40.0;
+        final spacing = width > 768 ? 32.0 : 24.0;
         final cardWidth = (width - (spacing * (crossAxisCount - 1))) / crossAxisCount;
 
         return Wrap(

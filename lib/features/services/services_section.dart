@@ -14,7 +14,7 @@ class ServicesSection extends StatelessWidget {
       color: AppColors.white,
       padding: EdgeInsets.symmetric(
         horizontal: width >= 768 ? 80.0 : 24.0,
-        vertical: 120,
+        vertical: width >= 1024 ? 80 : (width >= 768 ? 64 : 56),
       ),
       child: Center(
         child: ConstrainedBox(
@@ -25,7 +25,7 @@ class ServicesSection extends StatelessWidget {
                 title: "WHAT I CAN BUILD",
                 subtitle: "Comprehensive solutions tailored to modern digital needs.",
               ),
-              const SizedBox(height: 80),
+              const SizedBox(height: 56),
               LayoutBuilder(
                 builder: (context, constraints) {
                   final crossAxisCount = constraints.maxWidth > 1000 ? 3 : (constraints.maxWidth > 600 ? 2 : 1);
@@ -35,9 +35,9 @@ class ServicesSection extends StatelessWidget {
                     itemCount: 6,
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: crossAxisCount,
-                      crossAxisSpacing: 30,
-                      mainAxisSpacing: 30,
-                      childAspectRatio: constraints.maxWidth > 1000 ? 1.4 : 1.2,
+                      crossAxisSpacing: 20,
+                      mainAxisSpacing: 20,
+                      childAspectRatio: constraints.maxWidth > 1000 ? 1.5 : 1.3,
                     ),
                     itemBuilder: (context, index) {
                       final services = [
@@ -62,7 +62,7 @@ class ServicesSection extends StatelessWidget {
 
   Widget _buildServiceCard(BuildContext context, String title, String id) {
     return Container(
-      padding: const EdgeInsets.all(40),
+      padding: const EdgeInsets.all(32),
       decoration: BoxDecoration(
         color: AppColors.primaryBackground,
         borderRadius: BorderRadius.circular(4),

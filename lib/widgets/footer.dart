@@ -17,7 +17,7 @@ class Footer extends StatelessWidget {
       width: double.infinity,
       color: AppColors.primaryDark,
       padding: EdgeInsets.symmetric(
-        vertical: isMobile ? 60 : 80, 
+        vertical: isMobile ? 48 : 64, 
         horizontal: 24,
       ),
       child: Center(
@@ -36,16 +36,16 @@ class Footer extends StatelessWidget {
                           PortfolioData.name,
                           style: AppTextStyles.heading(
                             context, 
-                            fontSize: 18, 
+                            fontSize: 16, 
                             color: AppColors.white,
                           ).copyWith(letterSpacing: 2.0),
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 8),
                         Text(
                           PortfolioData.title,
                           style: AppTextStyles.body(
-                            fontSize: 14, 
-                            color: AppColors.white.withValues(alpha: 0.5),
+                            fontSize: 13, 
+                            color: AppColors.white.withValues(alpha: 0.4),
                           ),
                         ),
                       ],
@@ -55,12 +55,12 @@ class Footer extends StatelessWidget {
                     _buildSocialLinks(),
                 ],
               ),
-              const SizedBox(height: 40),
+              const SizedBox(height: 32),
               const Divider(color: Colors.white10),
-              const SizedBox(height: 40),
+              const SizedBox(height: 32),
               if (isMobile) ...[
                 _buildSocialLinks(),
-                const SizedBox(height: 40),
+                const SizedBox(height: 32),
               ],
               Row(
                 mainAxisAlignment: isMobile ? MainAxisAlignment.center : MainAxisAlignment.spaceBetween,
@@ -68,20 +68,20 @@ class Footer extends StatelessWidget {
                   Text(
                     "© ${DateTime.now().year} NAGENDRA THAKUR. ALL RIGHTS RESERVED.",
                     style: TextStyle(
-                      color: AppColors.white.withValues(alpha: 0.3),
-                      fontSize: 11,
+                      color: AppColors.white.withValues(alpha: 0.25),
+                      fontSize: 10,
                       fontWeight: FontWeight.bold,
-                      letterSpacing: 1.0,
+                      letterSpacing: 0.8,
                     ),
                   ),
                   if (!isMobile)
                     Text(
                       "BUILT WITH FLUTTER",
                       style: TextStyle(
-                        color: AppColors.white.withValues(alpha: 0.3),
-                        fontSize: 11,
+                        color: AppColors.white.withValues(alpha: 0.25),
+                        fontSize: 10,
                         fontWeight: FontWeight.bold,
-                        letterSpacing: 1.0,
+                        letterSpacing: 0.8,
                       ),
                     ),
                 ],
@@ -98,9 +98,9 @@ class Footer extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         _footerLink("GITHUB", () => _launchURL(PortfolioData.githubUrl)),
-        const SizedBox(width: 32),
+        const SizedBox(width: 24),
         _footerLink("LINKEDIN", () => _launchURL(PortfolioData.linkedinUrl)),
-        const SizedBox(width: 32),
+        const SizedBox(width: 24),
         _footerLink("EMAIL", () => _launchURL("mailto:${PortfolioData.email}")),
       ],
     );
@@ -120,10 +120,10 @@ class Footer extends StatelessWidget {
       child: Text(
         text,
         style: const TextStyle(
-          color: Colors.white70, 
+          color: Colors.white60, 
           fontWeight: FontWeight.bold,
-          fontSize: 11,
-          letterSpacing: 1.5,
+          fontSize: 10,
+          letterSpacing: 1.2,
         ),
       ),
     );
