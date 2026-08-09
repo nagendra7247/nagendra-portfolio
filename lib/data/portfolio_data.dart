@@ -13,7 +13,7 @@ class PortfolioData {
       "Flutter Developer with hands-on experience in building scalable mobile applications using Flutter and Dart. Skilled in developing responsive UI, integrating REST APIs, Firebase services, and real-time features like GPS tracking and notifications. Passionate about building high-quality mobile applications and continuously improving development skills.";
 
   static const String resumePath = "assets/resume/resume.pdf";
-  static const String profileImage = "images/profile.jpeg";
+  static const String profileImage = "assets/images/profile.jpeg";
 
   // Social Links (Empty placeholders as requested)
   static const String linkedinUrl = "";
