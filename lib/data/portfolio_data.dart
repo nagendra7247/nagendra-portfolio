@@ -12,8 +12,8 @@ class PortfolioData {
   static const String summary =
       "Flutter Developer with hands-on experience in building scalable mobile applications using Flutter and Dart. Skilled in developing responsive UI, integrating REST APIs, Firebase services, and real-time features like GPS tracking and notifications. Passionate about building high-quality mobile applications and continuously improving development skills.";
 
-  static const String resumePath = "assets/resume/resume.pdf";
-  static const String profileImage = "assets/images/profile.jpeg";
+  static const String resumePath = "data/resume/resume.pdf";
+  static const String profileImage = "data/images/profile.jpeg";
 
   // Social Links (Empty placeholders as requested)
   static const String linkedinUrl = "";
@@ -87,7 +87,7 @@ class PortfolioData {
       technologies: [
         "Flutter", "BLoC", "Firebase", "REST API", "Dio", "HTTP", "Google Maps API", "Push Notifications", "Stripe", "Razorpay", "Google Login", "Facebook Login", "LinkedIn Login", "AdMob", "Analytics", "Crashlytics"
       ],
-      image: "assets/images/project_delivery.png",
+      image: "data/images/project_delivery.png",
     ),
     Project(
       title: "Mama App — AI Parenting Assistant",
@@ -110,7 +110,7 @@ class PortfolioData {
         "AI Chat Interface Implementation",
       ],
       technologies: ["Flutter", "Dart", "REST APIs", "AI Chat Integration"],
-      image: "assets/images/project_mama.png",
+      image: "data/images/project_mama.png",
     ),
     Project(
       title: "AQI Monitoring Application",
@@ -129,7 +129,7 @@ class PortfolioData {
         "REST API Integration for AQI data",
       ],
       technologies: ["Flutter", "Firebase Authentication", "Firebase Database", "REST API Integration"],
-      image: "assets/images/project_aqi.png",
+      image: "data/images/project_aqi.png",
     ),
   ];
 
