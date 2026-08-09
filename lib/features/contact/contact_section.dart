@@ -6,7 +6,7 @@ import '../../data/portfolio_data.dart';
 import '../../widgets/section_title.dart';
 
 class ContactSection extends StatelessWidget {
-  ContactSection({super.key});
+  const ContactSection({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -69,10 +69,10 @@ class ContactSection extends StatelessWidget {
     }
   }
 
-  Widget _socialIcon(IconData icon, String url) {
+  Widget _socialIcon(dynamic icon, String url) {
     return InkWell(
       onTap: () => _launchURL(url),
-      child: Icon(icon, size: 32, color: AppColors.white.withValues(alpha: 0.5)),
+      child: FaIcon(icon, size: 32, color: AppColors.white.withValues(alpha: 0.5)),
     );
   }
 
