@@ -18,12 +18,13 @@ class ProjectDetailsModal extends StatelessWidget {
     final width = MediaQuery.of(context).size.width;
     final isMobile = width < 768;
 
-    Widget body = Column(
+    Widget content = Column(
       children: [
         // Header
         Padding(
-          padding: EdgeInsets.all(isMobile ? 20 : 24),
+          padding: EdgeInsets.all(isMobile ? 24 : 40),
           child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
                 child: Column(
@@ -31,54 +32,48 @@ class ProjectDetailsModal extends StatelessWidget {
                   children: [
                     Text(
                       project.category.toUpperCase(),
-                      style: const TextStyle(
-                        color: AppColors.primaryNavy, 
-                        fontWeight: FontWeight.w800,
-                        fontSize: 10,
-                        letterSpacing: 1.5,
-                      ),
+                      style: AppTextStyles.body(
+                        fontSize: 10, 
+                        fontWeight: FontWeight.bold, 
+                        color: AppColors.accent,
+                      ).copyWith(letterSpacing: 2.0),
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: 12),
                     Text(
                       project.title,
-                      style: TextStyle(
-                        fontSize: isMobile ? 20 : 24, 
-                        fontWeight: FontWeight.bold, 
-                        color: AppColors.textPrimary,
-                        letterSpacing: -0.5,
-                      ),
+                      style: AppTextStyles.heading(context, fontSize: isMobile ? 28 : 36),
                     ),
                   ],
                 ),
               ),
               IconButton(
                 onPressed: () => Navigator.pop(context),
-                icon: const Icon(Icons.close),
+                icon: const Icon(Icons.close, color: AppColors.primaryDark),
               ),
             ],
           ),
         ),
-        const Divider(height: 1),
-        // Scrollable Content
+        const Divider(height: 1, indent: 40, endIndent: 40),
+        // Body
         Expanded(
           child: SingleChildScrollView(
             controller: scrollController,
-            padding: EdgeInsets.all(isMobile ? 24 : 32),
+            padding: EdgeInsets.all(isMobile ? 24 : 40),
             child: isMobile
                 ? Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _buildContent(context, true),
-                      const SizedBox(height: 48),
-                      _buildSidebar(context, true),
+                      _buildMainContent(context),
+                      const SizedBox(height: 60),
+                      _buildSidebar(context),
                     ],
                   )
                 : Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Expanded(flex: 3, child: _buildContent(context, false)),
+                      Expanded(flex: 3, child: _buildMainContent(context)),
                       const SizedBox(width: 60),
-                      Expanded(flex: 2, child: _buildSidebar(context, false)),
+                      Expanded(flex: 2, child: _buildSidebar(context)),
                     ],
                   ),
           ),
@@ -88,136 +83,179 @@ class ProjectDetailsModal extends StatelessWidget {
 
     if (isMobile) {
       return Material(
-        color: Colors.white,
-        child: SafeArea(child: body),
+        color: AppColors.white,
+        child: SafeArea(child: content),
       );
     }
 
     return Dialog(
-      backgroundColor: Colors.white,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      backgroundColor: AppColors.white,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
       insetPadding: const EdgeInsets.symmetric(horizontal: 40, vertical: 60),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 1000),
-        child: body,
+        constraints: const BoxConstraints(maxWidth: 1100),
+        child: content,
       ),
     );
   }
 
-  Widget _buildContent(BuildContext context, bool isMobile) {
+  Widget _buildMainContent(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Visual Area
+        // Image Placeholder
         Container(
-          height: isMobile ? 200 : 300,
+          height: 400,
           width: double.infinity,
           decoration: BoxDecoration(
-            color: AppColors.background,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: AppColors.border),
+            color: AppColors.secondaryBackground,
+            borderRadius: BorderRadius.circular(4),
           ),
           child: Center(
             child: Icon(
               Icons.rocket_launch_outlined, 
-              size: isMobile ? 48 : 60, 
-              color: AppColors.primaryNavy,
+              size: 80, 
+              color: AppColors.accent.withValues(alpha: 0.2),
             ),
           ),
         ),
-        const SizedBox(height: 40),
-        const Text("Project Overview", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
-        const SizedBox(height: 16),
+        const SizedBox(height: 60),
         Text(
-          project.description, 
-          style: AppTextStyles.body.copyWith(fontSize: isMobile ? 15 : 16),
+          "PROJECT OVERVIEW",
+          style: AppTextStyles.body(
+            fontSize: 12, 
+            fontWeight: FontWeight.bold, 
+            color: AppColors.accent,
+          ).copyWith(letterSpacing: 2.0),
         ),
-        const SizedBox(height: 40),
-        const Text("Key Features", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
         const SizedBox(height: 24),
-        ...project.features.map((feature) => _bulletItem(feature, isMobile)),
-        const SizedBox(height: 40),
-        const Text("Responsibilities", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
-        const SizedBox(height: 24),
-        ...project.responsibilities.map((resp) => _bulletItem(resp, isMobile)),
+        Text(project.description, style: AppTextStyles.body(fontSize: 17)),
+        const SizedBox(height: 60),
+        Text(
+          "KEY FEATURES",
+          style: AppTextStyles.body(
+            fontSize: 12, 
+            fontWeight: FontWeight.bold, 
+            color: AppColors.accent,
+          ).copyWith(letterSpacing: 2.0),
+        ),
+        const SizedBox(height: 32),
+        ...project.features.map((feature) => _buildListItem(feature)),
+        const SizedBox(height: 60),
+        Text(
+          "RESPONSIBILITIES",
+          style: AppTextStyles.body(
+            fontSize: 12, 
+            fontWeight: FontWeight.bold, 
+            color: AppColors.accent,
+          ).copyWith(letterSpacing: 2.0),
+        ),
+        const SizedBox(height: 32),
+        ...project.responsibilities.map((resp) => _buildListItem(resp)),
       ],
     );
   }
 
-  Widget _buildSidebar(BuildContext context, bool isMobile) {
+  Widget _buildSidebar(BuildContext context) {
     return Column(
-      crossAxisAlignment: isMobile ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text("Technologies Used", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
+        Text(
+          "TECHNOLOGIES",
+          style: AppTextStyles.body(
+            fontSize: 12, 
+            fontWeight: FontWeight.bold, 
+            color: AppColors.accent,
+          ).copyWith(letterSpacing: 2.0),
+        ),
         const SizedBox(height: 24),
         Wrap(
-          spacing: 10,
-          runSpacing: 10,
-          alignment: isMobile ? WrapAlignment.center : WrapAlignment.start,
-          children: project.technologies.map((tech) => _techChip(tech)).toList(),
+          spacing: 12,
+          runSpacing: 12,
+          children: project.technologies.map((tech) => _buildTechTag(tech)).toList(),
         ),
-        const SizedBox(height: 40),
+        const SizedBox(height: 60),
         SizedBox(
           width: double.infinity,
           child: ElevatedButton(
-            onPressed: project.liveUrl != null 
-                ? () async {
-                    final uri = Uri.parse(project.liveUrl!);
-                    if (await canLaunchUrl(uri)) {
-                      await launchUrl(uri);
-                    }
-                  }
-                : null,
+            onPressed: () async {
+              if (project.liveUrl != null) {
+                final uri = Uri.parse(project.liveUrl!);
+                if (await canLaunchUrl(uri)) {
+                  await launchUrl(uri);
+                }
+              }
+            },
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.primaryNavy,
-              foregroundColor: Colors.white,
-              padding: const EdgeInsets.symmetric(vertical: 20),
+              backgroundColor: AppColors.primaryDark,
+              foregroundColor: AppColors.white,
+              padding: const EdgeInsets.symmetric(vertical: 28),
               elevation: 0,
-              minimumSize: const Size(0, 48),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
             ),
-            child: const Text("View Project Live", style: TextStyle(fontWeight: FontWeight.bold)),
+            child: Text("VIEW LIVE PROJECT", style: AppTextStyles.button()),
           ),
         ),
+        if (project.githubUrl != null) ...[
+          const SizedBox(height: 20),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton(
+              onPressed: () async {
+                final uri = Uri.parse(project.githubUrl!);
+                if (await canLaunchUrl(uri)) {
+                  await launchUrl(uri);
+                }
+              },
+              style: OutlinedButton.styleFrom(
+                foregroundColor: AppColors.primaryDark,
+                side: const BorderSide(color: AppColors.primaryDark, width: 1.5),
+                padding: const EdgeInsets.symmetric(vertical: 28),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+              ),
+              child: Text("VIEW SOURCE CODE", style: AppTextStyles.button(color: AppColors.primaryDark)),
+            ),
+          ),
+        ],
       ],
     );
   }
 
-  Widget _bulletItem(String text, bool isMobile) {
+  Widget _buildListItem(String text) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.only(bottom: 20),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            margin: const EdgeInsets.only(top: 8),
+            margin: const EdgeInsets.only(top: 10),
             width: 6,
             height: 6,
-            decoration: const BoxDecoration(color: AppColors.primaryNavy, shape: BoxShape.circle),
-          ),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Text(
-              text, 
-              style: AppTextStyles.body.copyWith(fontSize: isMobile ? 14 : 15),
+            decoration: const BoxDecoration(
+              color: AppColors.accent,
+              shape: BoxShape.circle,
             ),
+          ),
+          const SizedBox(width: 20),
+          Expanded(
+            child: Text(text, style: AppTextStyles.body(fontSize: 15)),
           ),
         ],
       ),
     );
   }
 
-  Widget _techChip(String name) {
+  Widget _buildTechTag(String tech) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
-        color: AppColors.lightNavyBg,
-        borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: AppColors.primaryNavy.withValues(alpha: 0.1)),
+        color: AppColors.primaryBackground,
+        borderRadius: BorderRadius.circular(2),
+        border: Border.all(color: AppColors.border),
       ),
       child: Text(
-        name, 
-        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.primaryNavy),
+        tech.toUpperCase(),
+        style: AppTextStyles.body(fontSize: 10, fontWeight: FontWeight.bold),
       ),
     );
   }

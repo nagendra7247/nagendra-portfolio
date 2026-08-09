@@ -13,10 +13,10 @@ class ExperienceSection extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      color: AppColors.background,
+      color: AppColors.secondaryBackground,
       padding: EdgeInsets.symmetric(
-        horizontal: width >= 768 ? 80.0 : 20.0,
-        vertical: width >= 768 ? 100 : 60,
+        horizontal: width >= 768 ? 80.0 : 24.0,
+        vertical: 120,
       ),
       child: Center(
         child: ConstrainedBox(
@@ -24,12 +24,12 @@ class ExperienceSection extends StatelessWidget {
           child: Column(
             children: [
               const SectionTitle(
-                title: "Professional Experience",
+                title: "PROFESSIONAL EXPERIENCE",
                 subtitle: "My technical journey building production-grade Flutter applications.",
               ),
-              const SizedBox(height: 80),
+              const SizedBox(height: 100),
               ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 900),
+                constraints: const BoxConstraints(maxWidth: 800),
                 child: Column(
                   children: PortfolioData.experiences
                       .asMap()
@@ -46,97 +46,63 @@ class ExperienceSection extends StatelessWidget {
   }
 
   Widget _buildExperienceItem(BuildContext context, Experience exp, bool isCurrent) {
-    final width = MediaQuery.of(context).size.width;
-    final isMobile = width < 768;
-
     return IntrinsicHeight(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Timeline logic
+          // Timeline
           Column(
             children: [
               Container(
-                width: 16,
-                height: 16,
+                width: 12,
+                height: 12,
                 decoration: BoxDecoration(
-                  color: isCurrent ? AppColors.primaryNavy : Colors.white,
+                  color: isCurrent ? AppColors.accent : AppColors.secondaryBackground,
                   shape: BoxShape.circle,
-                  border: Border.all(color: AppColors.primaryNavy, width: 3),
+                  border: Border.all(color: AppColors.accent, width: 2),
                 ),
               ),
               Expanded(
                 child: Container(
-                  width: 2,
-                  color: AppColors.timeline,
+                  width: 1,
+                  color: AppColors.accent.withValues(alpha: 0.3),
                 ),
               ),
             ],
           ),
-          const SizedBox(width: 24),
+          const SizedBox(width: 40),
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.only(bottom: 60),
+              padding: const EdgeInsets.only(bottom: 80),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    exp.period,
-                    style: TextStyle(
-                      color: isCurrent ? AppColors.primaryNavy : AppColors.textSecondary,
-                      fontWeight: FontWeight.bold,
+                    exp.period.toUpperCase(),
+                    style: AppTextStyles.body(
                       fontSize: 12,
-                      letterSpacing: 1.1,
-                    ),
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.accent,
+                    ).copyWith(letterSpacing: 1.5),
                   ),
-                  const SizedBox(height: 12),
-                  Wrap(
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    spacing: 12,
-                    runSpacing: 8,
-                    children: [
-                      Text(
-                        exp.title,
-                        style: const TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.textPrimary,
-                          letterSpacing: -0.5,
-                        ),
-                      ),
-                      if (isCurrent)
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                          decoration: BoxDecoration(
-                            color: AppColors.lightNavyBg,
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                          child: const Text(
-                            "PRESENT",
-                            style: TextStyle(
-                              color: AppColors.primaryNavy,
-                              fontSize: 10,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                    ],
+                  const SizedBox(height: 16),
+                  Text(
+                    exp.title,
+                    style: AppTextStyles.heading(context, fontSize: 22),
                   ),
                   const SizedBox(height: 8),
                   Text(
                     exp.company,
-                    style: const TextStyle(
+                    style: AppTextStyles.body(
                       fontSize: 16,
-                      color: AppColors.primaryNavy,
                       fontWeight: FontWeight.w600,
+                      color: AppColors.textPrimary,
                     ),
                   ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 24),
                   Text(
                     exp.description,
-                    style: AppTextStyles.body.copyWith(
-                      fontSize: isMobile ? 15 : 16,
-                    ),
+                    style: AppTextStyles.body(),
                   ),
                 ],
               ),

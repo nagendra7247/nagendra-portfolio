@@ -5,20 +5,22 @@ import 'app_colors.dart';
 class AppTheme {
   static ThemeData lightTheme = ThemeData(
     brightness: Brightness.light,
-    primaryColor: AppColors.primaryNavy,
-    scaffoldBackgroundColor: AppColors.background,
+    primaryColor: AppColors.accent,
+    scaffoldBackgroundColor: AppColors.primaryBackground,
     colorScheme: const ColorScheme.light(
-      primary: AppColors.primaryNavy,
-      secondary: AppColors.primaryNavy,
-      surface: AppColors.card,
-      onPrimary: Colors.white,
+      primary: AppColors.primaryDark,
+      secondary: AppColors.accent,
+      surface: AppColors.white,
+      onPrimary: AppColors.white,
+      onSecondary: AppColors.white,
+      onSurface: AppColors.textPrimary,
     ),
     textTheme: GoogleFonts.interTextTheme().copyWith(
-      displayLarge: GoogleFonts.inter(
+      displayLarge: GoogleFonts.playfairDisplay(
         color: AppColors.textPrimary,
-        fontWeight: FontWeight.bold,
+        fontWeight: FontWeight.w900,
       ),
-      displayMedium: GoogleFonts.inter(
+      displayMedium: GoogleFonts.playfairDisplay(
         color: AppColors.textPrimary,
         fontWeight: FontWeight.bold,
       ),

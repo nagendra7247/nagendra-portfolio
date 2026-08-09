@@ -19,7 +19,6 @@ class _ProjectsSectionState extends State<ProjectsSection> {
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
-    final isMobile = width < 768;
 
     List<Project> filteredProjects = PortfolioData.projects.where((project) {
       if (_selectedFilter == "All") return true;
@@ -27,31 +26,26 @@ class _ProjectsSectionState extends State<ProjectsSection> {
              project.technologies.any((tech) => tech.contains(_selectedFilter));
     }).toList();
 
-    // Sort to keep featured first if filter is All
-    if (_selectedFilter == "All") {
-      filteredProjects.sort((a, b) => a.title.contains("Delivery") ? -1 : 1);
-    }
-
     return Container(
       width: double.infinity,
-      color: Colors.white,
+      color: AppColors.primaryBackground,
       padding: EdgeInsets.symmetric(
-        horizontal: width >= 768 ? 80.0 : 20.0,
-        vertical: width >= 768 ? 100 : 60,
+        horizontal: width >= 768 ? 80.0 : 24.0,
+        vertical: 120,
       ),
       child: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1300),
+          constraints: const BoxConstraints(maxWidth: 1200),
           child: Column(
             children: [
               const SectionTitle(
-                title: "Selected Projects",
-                subtitle: "Real applications built with Flutter, APIs and modern development tools.",
+                title: "SELECTED WORK",
+                subtitle: "A collection of digital products built with thoughtful precision.",
               ),
-              const SizedBox(height: 48),
-              _buildFilters(isMobile),
               const SizedBox(height: 60),
-              _buildProjectGrid(filteredProjects, isMobile),
+              _buildFilters(),
+              const SizedBox(height: 80),
+              _buildProjectGrid(filteredProjects),
             ],
           ),
         ),
@@ -59,37 +53,32 @@ class _ProjectsSectionState extends State<ProjectsSection> {
     );
   }
 
-  Widget _buildFilters(bool isMobile) {
+  Widget _buildFilters() {
     return Wrap(
-      spacing: 10,
-      runSpacing: 10,
+      spacing: 12,
+      runSpacing: 12,
       alignment: WrapAlignment.center,
       children: _filters.map((filter) {
         final isSelected = _selectedFilter == filter;
         return InkWell(
           onTap: () => setState(() => _selectedFilter = filter),
-          borderRadius: BorderRadius.circular(8),
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            padding: EdgeInsets.symmetric(
-              horizontal: isMobile ? 16 : 24, 
-              vertical: isMobile ? 10 : 14,
-            ),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
             decoration: BoxDecoration(
-              color: isSelected ? AppColors.primaryNavy : Colors.white,
-              borderRadius: BorderRadius.circular(8),
+              color: isSelected ? AppColors.primaryDark : AppColors.white,
+              borderRadius: BorderRadius.circular(4),
               border: Border.all(
-                color: isSelected ? AppColors.primaryNavy : AppColors.border,
-                width: 1.5,
+                color: isSelected ? AppColors.primaryDark : AppColors.border,
+                width: 1,
               ),
             ),
             child: Text(
-              filter,
-              style: TextStyle(
-                color: isSelected ? Colors.white : AppColors.textSecondary,
+              filter.toUpperCase(),
+              style: AppTextStyles.body(
+                fontSize: 11,
                 fontWeight: FontWeight.bold,
-                fontSize: isMobile ? 13 : 14,
-              ),
+                color: isSelected ? AppColors.white : AppColors.textSecondary,
+              ).copyWith(letterSpacing: 1.5),
             ),
           ),
         );
@@ -97,18 +86,18 @@ class _ProjectsSectionState extends State<ProjectsSection> {
     );
   }
 
-  Widget _buildProjectGrid(List<Project> projects, bool isMobile) {
+  Widget _buildProjectGrid(List<Project> projects) {
     return LayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.maxWidth;
-        final crossAxisCount = width > 1100 ? 3 : (width > 700 ? 2 : 1);
-        final spacing = isMobile ? 24.0 : 32.0;
+        final crossAxisCount = width > 900 ? 2 : 1;
+        final spacing = 40.0;
         final cardWidth = (width - (spacing * (crossAxisCount - 1))) / crossAxisCount;
 
         return Wrap(
           spacing: spacing,
           runSpacing: spacing,
-          alignment: WrapAlignment.center,
+          alignment: WrapAlignment.start,
           children: projects.map((project) {
             return SizedBox(
               width: cardWidth,

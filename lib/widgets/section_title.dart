@@ -10,41 +10,50 @@ class SectionTitle extends StatelessWidget {
     super.key,
     required this.title,
     this.subtitle,
-    this.crossAxisAlignment = CrossAxisAlignment.center,
+    this.crossAxisAlignment = CrossAxisAlignment.start,
   });
 
   @override
   Widget build(BuildContext context) {
+    final alignment = crossAxisAlignment == CrossAxisAlignment.center 
+        ? CrossAxisAlignment.center 
+        : CrossAxisAlignment.start;
+
     return Semantics(
       header: true,
       child: Column(
-        crossAxisAlignment: crossAxisAlignment,
+        crossAxisAlignment: alignment,
         children: [
-          Text(
-            title,
-            style: AppTextStyles.sectionHeading(context, false), // Pass false for isDark (deprecated param in my head, I'll update AppTextStyles)
-            textAlign: crossAxisAlignment == CrossAxisAlignment.center ? TextAlign.center : TextAlign.start,
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 40,
+                height: 1.5,
+                color: AppColors.accent,
+              ),
+              const SizedBox(width: 20),
+              Text(
+                title.toUpperCase(),
+                style: AppTextStyles.body(
+                  fontSize: 11, 
+                  fontWeight: FontWeight.bold, 
+                  color: AppColors.accent,
+                ).copyWith(letterSpacing: 2.5),
+              ),
+            ],
           ),
+          const SizedBox(height: 24),
           if (subtitle != null) ...[
-            const SizedBox(height: 16),
             ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 800),
               child: Text(
                 subtitle!,
                 textAlign: crossAxisAlignment == CrossAxisAlignment.center ? TextAlign.center : TextAlign.start,
-                style: AppTextStyles.body,
+                style: AppTextStyles.heading(context, fontSize: 36),
               ),
             ),
           ],
-          const SizedBox(height: 24),
-          Container(
-            width: 40,
-            height: 4,
-            decoration: BoxDecoration(
-              color: AppColors.primaryNavy,
-              borderRadius: BorderRadius.circular(2),
-            ),
-          ),
         ],
       ),
     );

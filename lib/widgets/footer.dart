@@ -15,73 +15,76 @@ class Footer extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      color: AppColors.footerBg,
+      color: AppColors.primaryDark,
       padding: EdgeInsets.symmetric(
         vertical: isMobile ? 60 : 80, 
         horizontal: 24,
       ),
       child: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1300),
+          constraints: const BoxConstraints(maxWidth: 1200),
           child: Column(
             children: [
-              Text(
-                PortfolioData.name,
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: isMobile ? 22 : 24,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: -0.5,
-                ),
-              ),
-              const SizedBox(height: 16),
-              Text(
-                "Flutter Developer building scalable mobile applications.",
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: AppColors.textFooterSecondary, 
-                  fontSize: isMobile ? 14 : 15,
-                ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          PortfolioData.name,
+                          style: AppTextStyles.heading(
+                            context, 
+                            fontSize: 18, 
+                            color: AppColors.white,
+                          ).copyWith(letterSpacing: 2.0),
+                        ),
+                        const SizedBox(height: 12),
+                        Text(
+                          PortfolioData.title,
+                          style: AppTextStyles.body(
+                            fontSize: 14, 
+                            color: AppColors.white.withValues(alpha: 0.5),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (!isMobile)
+                    _buildSocialLinks(),
+                ],
               ),
               const SizedBox(height: 40),
               const Divider(color: Colors.white10),
               const SizedBox(height: 40),
-              Wrap(
-                spacing: isMobile ? 20 : 32,
-                runSpacing: 16,
-                alignment: WrapAlignment.center,
+              if (isMobile) ...[
+                _buildSocialLinks(),
+                const SizedBox(height: 40),
+              ],
+              Row(
+                mainAxisAlignment: isMobile ? MainAxisAlignment.center : MainAxisAlignment.spaceBetween,
                 children: [
-                  _footerLink("Home", 0),
-                  _footerLink("About", 1),
-                  _footerLink("Skills", 2),
-                  _footerLink("Experience", 3),
-                  _footerLink("Projects", 4),
-                  _footerLink("Contact", 5),
-                ],
-              ),
-              const SizedBox(height: 32),
-              InkWell(
-                onTap: () async {
-                  final uri = Uri.parse("mailto:${PortfolioData.email}");
-                  if (await canLaunchUrl(uri)) {
-                    await launchUrl(uri);
-                  }
-                },
-                child: Text(
-                  PortfolioData.email,
-                  style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.7), 
-                    fontSize: 14,
+                  Text(
+                    "© ${DateTime.now().year} NAGENDRA THAKUR. ALL RIGHTS RESERVED.",
+                    style: TextStyle(
+                      color: AppColors.white.withValues(alpha: 0.3),
+                      fontSize: 11,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 1.0,
+                    ),
                   ),
-                ),
-              ),
-              const SizedBox(height: 48),
-              Text(
-                "© ${DateTime.now().year} ${PortfolioData.name}. All rights reserved.",
-                style: const TextStyle(
-                  color: Colors.white30,
-                  fontSize: 13,
-                ),
+                  if (!isMobile)
+                    Text(
+                      "BUILT WITH FLUTTER",
+                      style: TextStyle(
+                        color: AppColors.white.withValues(alpha: 0.3),
+                        fontSize: 11,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 1.0,
+                      ),
+                    ),
+                ],
               ),
             ],
           ),
@@ -90,15 +93,37 @@ class Footer extends StatelessWidget {
     );
   }
 
-  Widget _footerLink(String text, int index) {
+  Widget _buildSocialLinks() {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        _footerLink("GITHUB", () => _launchURL(PortfolioData.githubUrl)),
+        const SizedBox(width: 32),
+        _footerLink("LINKEDIN", () => _launchURL(PortfolioData.linkedinUrl)),
+        const SizedBox(width: 32),
+        _footerLink("EMAIL", () => _launchURL("mailto:${PortfolioData.email}")),
+      ],
+    );
+  }
+
+  Future<void> _launchURL(String url) async {
+    if (url.isEmpty) return;
+    final uri = Uri.parse(url);
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri);
+    }
+  }
+
+  Widget _footerLink(String text, VoidCallback onTap) {
     return InkWell(
-      onTap: () => onNavTap?.call(index),
+      onTap: onTap,
       child: Text(
         text,
         style: const TextStyle(
           color: Colors.white70, 
-          fontWeight: FontWeight.w500,
-          fontSize: 14,
+          fontWeight: FontWeight.bold,
+          fontSize: 11,
+          letterSpacing: 1.5,
         ),
       ),
     );

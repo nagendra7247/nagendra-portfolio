@@ -9,6 +9,7 @@ import '../experience/experience_section.dart';
 import '../projects/projects_section.dart';
 import '../education/education_section.dart';
 import '../contact/contact_section.dart';
+import '../services/services_section.dart';
 import '../../app/theme/app_colors.dart';
 
 class HomePage extends StatefulWidget {
@@ -23,8 +24,8 @@ class _HomePageState extends State<HomePage> {
   final GlobalKey _heroKey = GlobalKey();
   final GlobalKey _aboutKey = GlobalKey();
   final GlobalKey _skillsKey = GlobalKey();
-  final GlobalKey _experienceKey = GlobalKey();
   final GlobalKey _projectsKey = GlobalKey();
+  final GlobalKey _experienceKey = GlobalKey();
   final GlobalKey _contactKey = GlobalKey();
 
   final ValueNotifier<bool> _showBackToTop = ValueNotifier<bool>(false);
@@ -44,15 +45,14 @@ class _HomePageState extends State<HomePage> {
   void _scrollToSection(GlobalKey key) {
     final context = key.currentContext;
     if (context != null) {
-      // Offset for sticky navbar
       final box = context.findRenderObject() as RenderBox;
       final position = box.localToGlobal(Offset.zero).dy;
       final offset = _scrollController.offset + position - 80;
 
       _scrollController.animateTo(
         offset,
-        duration: const Duration(milliseconds: 500),
-        curve: Curves.easeInOut,
+        duration: const Duration(milliseconds: 600),
+        curve: Curves.easeOutQuart,
       );
     }
   }
@@ -67,7 +67,7 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: AppColors.primaryBackground,
       extendBodyBehindAppBar: true,
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(80),
@@ -77,8 +77,8 @@ class _HomePageState extends State<HomePage> {
               case 0: _scrollToSection(_heroKey); break;
               case 1: _scrollToSection(_aboutKey); break;
               case 2: _scrollToSection(_skillsKey); break;
-              case 3: _scrollToSection(_experienceKey); break;
-              case 4: _scrollToSection(_projectsKey); break;
+              case 3: _scrollToSection(_projectsKey); break;
+              case 4: _scrollToSection(_experienceKey); break;
               case 5: _scrollToSection(_contactKey); break;
             }
           },
@@ -87,13 +87,12 @@ class _HomePageState extends State<HomePage> {
       drawer: ResponsiveLayout.isMobile(context) || ResponsiveLayout.isTablet(context)
           ? MobileDrawer(
               onNavTap: (index) {
-                Navigator.pop(context);
                 switch (index) {
                   case 0: _scrollToSection(_heroKey); break;
                   case 1: _scrollToSection(_aboutKey); break;
                   case 2: _scrollToSection(_skillsKey); break;
-                  case 3: _scrollToSection(_experienceKey); break;
-                  case 4: _scrollToSection(_projectsKey); break;
+                  case 3: _scrollToSection(_projectsKey); break;
+                  case 4: _scrollToSection(_experienceKey); break;
                   case 5: _scrollToSection(_contactKey); break;
                 }
               },
@@ -105,9 +104,9 @@ class _HomePageState extends State<HomePage> {
           return show
               ? FloatingActionButton(
                   onPressed: () => _scrollController.animateTo(0,
-                      duration: const Duration(milliseconds: 800),
-                      curve: Curves.easeInOut),
-                  backgroundColor: AppColors.primaryNavy,
+                      duration: const Duration(milliseconds: 600),
+                      curve: Curves.easeOutQuart),
+                  backgroundColor: AppColors.primaryDark,
                   child: const Icon(Icons.arrow_upward, color: Colors.white),
                 )
               : const SizedBox.shrink();
@@ -124,8 +123,9 @@ class _HomePageState extends State<HomePage> {
             ),
             AboutSection(key: _aboutKey),
             SkillsSection(key: _skillsKey),
-            ExperienceSection(key: _experienceKey),
+            const ServicesSection(),
             ProjectsSection(key: _projectsKey),
+            ExperienceSection(key: _experienceKey),
             const EducationSection(),
             ContactSection(key: _contactKey),
             Footer(
@@ -134,8 +134,8 @@ class _HomePageState extends State<HomePage> {
                   case 0: _scrollToSection(_heroKey); break;
                   case 1: _scrollToSection(_aboutKey); break;
                   case 2: _scrollToSection(_skillsKey); break;
-                  case 3: _scrollToSection(_experienceKey); break;
-                  case 4: _scrollToSection(_projectsKey); break;
+                  case 3: _scrollToSection(_projectsKey); break;
+                  case 4: _scrollToSection(_experienceKey); break;
                   case 5: _scrollToSection(_contactKey); break;
                 }
               },

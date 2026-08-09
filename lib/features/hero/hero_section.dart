@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../app/theme/app_colors.dart';
-import '../../core/responsive/responsive_layout.dart';
 import '../../data/portfolio_data.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class HeroSection extends StatelessWidget {
   final VoidCallback? onViewWorkTap;
@@ -17,53 +15,57 @@ class HeroSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
-    final horizontalPadding = width >= 768 ? 80.0 : 20.0;
+    final isLargeDesktop = width >= 1200;
+    final horizontalPadding = width > 768 ? 80.0 : 24.0;
 
     return Container(
       width: double.infinity,
-      color: Colors.white,
-      padding: EdgeInsets.symmetric(
-        horizontal: horizontalPadding,
-        vertical: width >= 768 ? 100 : 60,
-      ),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1300),
-          child: ResponsiveLayout(
-            mobile: _buildMobileHero(context),
-            tablet: _buildMobileHero(context), // Tablet also stacked if content is large
-            desktop: _buildDesktopHero(context),
+      color: AppColors.primaryBackground,
+      child: Column(
+        children: [
+          Padding(
+            padding: EdgeInsets.only(
+              left: horizontalPadding,
+              right: horizontalPadding,
+              top: width > 768 ? 180 : 140,
+              bottom: 100,
+            ),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 1200),
+                child: isLargeDesktop
+                    ? Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Expanded(
+                            flex: 55,
+                            child: _buildContent(context, isCentered: false),
+                          ),
+                          const SizedBox(width: 80),
+                          Expanded(
+                            flex: 45,
+                            child: _buildVisual(context),
+                          ),
+                        ],
+                      )
+                    : Column(
+                        children: [
+                          _buildContent(context, isCentered: true),
+                          const SizedBox(height: 80),
+                          _buildVisual(context),
+                        ],
+                      ),
+              ),
+            ),
           ),
-        ),
+          // Scroll Indicator
+          if (width > 768)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 60),
+              child: _buildScrollIndicator(),
+            ),
+        ],
       ),
-    );
-  }
-
-  Widget _buildDesktopHero(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Expanded(
-          flex: 55,
-          child: _buildContent(context, isCentered: false),
-        ),
-        const SizedBox(width: 40),
-        Expanded(
-          flex: 45,
-          child: _buildVisual(context, isMobile: false),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildMobileHero(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        _buildContent(context, isCentered: true),
-        const SizedBox(height: 60),
-        _buildVisual(context, isMobile: true),
-      ],
     );
   }
 
@@ -76,11 +78,18 @@ class HeroSection extends StatelessWidget {
       children: [
         // Status Badge
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
           decoration: BoxDecoration(
-            color: AppColors.lightNavyBg,
-            borderRadius: BorderRadius.circular(30),
-            border: Border.all(color: AppColors.primaryNavy.withValues(alpha: 0.1)),
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(4),
+            border: Border.all(color: AppColors.accent.withValues(alpha: 0.2)),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.primaryDark.withValues(alpha: 0.02),
+                blurRadius: 10,
+                offset: const Offset(0, 4),
+              ),
+            ],
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -89,177 +98,144 @@ class HeroSection extends StatelessWidget {
                 width: 8,
                 height: 8,
                 decoration: const BoxDecoration(
-                  color: AppColors.primaryNavy,
+                  color: AppColors.accent,
                   shape: BoxShape.circle,
                 ),
               ),
-              const SizedBox(width: 10),
-              const Text(
-                "Available for Flutter Projects",
-                style: TextStyle(
-                  color: AppColors.primaryNavy,
+              const SizedBox(width: 12),
+              Text(
+                "AVAILABLE FOR FREELANCE / COLLABORATION",
+                style: AppTextStyles.body(
+                  fontSize: 10,
                   fontWeight: FontWeight.bold,
-                  fontSize: 12,
-                ),
+                  color: AppColors.accent,
+                ).copyWith(letterSpacing: 1.5),
               ),
             ],
           ),
+        ),
+        const SizedBox(height: 40),
+        // Name
+        Text(
+          PortfolioData.name,
+          style: AppTextStyles.heroHeading(context),
+          textAlign: textAlign,
+        ),
+        const SizedBox(height: 12),
+        // Title
+        Text(
+          PortfolioData.title.toUpperCase(),
+          style: AppTextStyles.subHeading(context, color: AppColors.accent).copyWith(
+            letterSpacing: 4.0,
+            fontSize: 14,
+            fontWeight: FontWeight.bold,
+          ),
+          textAlign: textAlign,
         ),
         const SizedBox(height: 32),
-        // Heading
-        RichText(
-          textAlign: textAlign,
-          text: TextSpan(
-            style: AppTextStyles.heroHeading(context),
-            children: [
-              const TextSpan(text: "Building Digital Products\nwith "),
-              const TextSpan(
-                text: "Flutter.",
-                style: TextStyle(color: AppColors.primaryNavy),
-              ),
-            ],
+        // Description
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 600),
+          child: Text(
+            PortfolioData.heroDescription,
+            style: AppTextStyles.body(fontSize: 20, color: AppColors.textSecondary),
+            textAlign: textAlign,
           ),
         ),
-        const SizedBox(height: 24),
-        // Summary
-        ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 700),
-          child: Text(
-            PortfolioData.summary,
-            textAlign: textAlign,
-            style: AppTextStyles.body.copyWith(
-              fontSize: MediaQuery.of(context).size.width < 768 ? 16 : 18,
+        const SizedBox(height: 60),
+        // CTA Buttons
+        Wrap(
+          spacing: 20,
+          runSpacing: 20,
+          alignment: isCentered ? WrapAlignment.center : WrapAlignment.start,
+          children: [
+            _primaryButton("VIEW MY WORK", onViewWorkTap ?? () {}),
+            _secondaryButton("LET'S WORK TOGETHER", onContactTap ?? () {}),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildVisual(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
+    final size = width > 1200 ? 450.0 : (width > 768 ? 400.0 : 320.0);
+
+    return Stack(
+      alignment: Alignment.center,
+      children: [
+        // Decorative background shape
+        Container(
+          width: size * 0.95,
+          height: size * 1.15,
+          decoration: BoxDecoration(
+            color: AppColors.secondaryBackground,
+            borderRadius: BorderRadius.circular(size * 0.1),
+          ),
+        ),
+        // Decorative lines
+        Positioned(
+          top: -20,
+          right: -20,
+          child: Container(
+            width: 100,
+            height: 100,
+            decoration: BoxDecoration(
+              border: Border(
+                top: BorderSide(color: AppColors.accent.withValues(alpha: 0.3), width: 1),
+                right: BorderSide(color: AppColors.accent.withValues(alpha: 0.3), width: 1),
+              ),
             ),
           ),
         ),
-        const SizedBox(height: 48),
-        // CTA Buttons
-        LayoutBuilder(builder: (context, constraints) {
-          final showSideBySide = constraints.maxWidth > 400 || !isCentered;
-          if (showSideBySide) {
-             return Wrap(
-              spacing: 16,
-              runSpacing: 16,
-              alignment: isCentered ? WrapAlignment.center : WrapAlignment.start,
-              children: [
-                _primaryButton("View My Work", onViewWorkTap ?? () {}),
-                _secondaryButton("Let's Talk", onContactTap ?? () {}),
-              ],
-            );
-          } else {
-            return Column(
-              children: [
-                SizedBox(
-                  width: double.infinity,
-                  child: _primaryButton("View My Work", onViewWorkTap ?? () {}),
-                ),
-                const SizedBox(height: 16),
-                SizedBox(
-                  width: double.infinity,
-                  child: _secondaryButton("Let's Talk", onContactTap ?? () {}),
-                ),
-              ],
-            );
-          }
-        }),
-        const SizedBox(height: 24),
-        TextButton.icon(
-          onPressed: () async {
-            final uri = Uri.parse(PortfolioData.resumePath);
-            if (await canLaunchUrl(uri)) {
-              await launchUrl(uri);
-            }
-          },
-          icon: const Icon(Icons.file_download_outlined, size: 20),
-          label: const Text("Download Resume"),
-          style: TextButton.styleFrom(
-            foregroundColor: AppColors.primaryNavy,
-            textStyle: const TextStyle(fontWeight: FontWeight.w600),
-            minimumSize: const Size(0, 48),
+        // Profile Image
+        Container(
+          width: size * 0.9,
+          height: size * 1.1,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(size * 0.05),
+            border: Border.all(color: AppColors.white, width: 8),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.primaryDark.withValues(alpha: 0.1),
+                blurRadius: 40,
+                offset: const Offset(0, 20),
+              ),
+            ],
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(size * 0.05 - 8),
+            child: Image.asset(
+              PortfolioData.profileImage,
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) {
+                return Container(
+                  color: AppColors.secondaryBackground,
+                  child: const Icon(Icons.person_outline, size: 80, color: AppColors.accent),
+                );
+              },
+            ),
           ),
         ),
       ],
     );
   }
 
-  Widget _buildVisual(BuildContext context, {required bool isMobile}) {
-    final width = MediaQuery.of(context).size.width;
-    final size = isMobile 
-        ? (width < 400 ? width - 40 : 320.0) 
-        : (width > 1200 ? 500.0 : 400.0);
-
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        color: AppColors.background,
-        borderRadius: BorderRadius.circular(32),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(Icons.rocket_launch, size: isMobile ? 60 : 80, color: AppColors.primaryNavy),
-                const SizedBox(height: 20),
-                Text(
-                  "Flutter Developer",
-                  style: TextStyle(
-                    fontSize: size * 0.06,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.textPrimary,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          // Optimized for Mobile - cards closer or smaller
-          _infoCard(size * 0.05, isMobile ? -5 : -20, "REST API", Icons.api, isMobile),
-          _infoCard(size * 0.1, size * 0.7, "Firebase", Icons.local_fire_department, isMobile),
-          _infoCard(size * 0.7, isMobile ? 0 : -10, "Google Maps", Icons.map_outlined, isMobile),
-          _infoCard(size * 0.8, size * 0.65, "AI Integration", Icons.psychology_outlined, isMobile),
-        ],
-      ),
-    );
-  }
-
-  Widget _infoCard(double top, double left, String title, IconData icon, bool isMobile) {
-    return Positioned(
-      top: top,
-      left: left,
-      child: Container(
-        padding: EdgeInsets.all(isMobile ? 12 : 16),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.border),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.05),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
-            ),
-          ],
+  Widget _buildScrollIndicator() {
+    return Column(
+      children: [
+        Text(
+          "SCROLL",
+          style: AppTextStyles.body(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.textSecondary)
+              .copyWith(letterSpacing: 2.0),
         ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, color: AppColors.primaryNavy, size: isMobile ? 16 : 20),
-            const SizedBox(width: 8),
-            Text(
-              title,
-              style: TextStyle(
-                fontWeight: FontWeight.bold, 
-                fontSize: isMobile ? 11 : 13, 
-                color: AppColors.textPrimary,
-              ),
-            ),
-          ],
+        const SizedBox(height: 16),
+        Container(
+          width: 1,
+          height: 60,
+          color: AppColors.primaryDark.withValues(alpha: 0.2),
         ),
-      ),
+      ],
     );
   }
 
@@ -267,14 +243,13 @@ class HeroSection extends StatelessWidget {
     return ElevatedButton(
       onPressed: onPressed,
       style: ElevatedButton.styleFrom(
-        backgroundColor: AppColors.primaryNavy,
-        foregroundColor: Colors.white,
-        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
+        backgroundColor: AppColors.primaryDark,
+        foregroundColor: AppColors.white,
+        padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 30),
         elevation: 0,
-        minimumSize: const Size(0, 48),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
       ),
-      child: Text(text, style: AppTextStyles.button),
+      child: Text(text, style: AppTextStyles.button()),
     );
   }
 
@@ -282,13 +257,12 @@ class HeroSection extends StatelessWidget {
     return OutlinedButton(
       onPressed: onPressed,
       style: OutlinedButton.styleFrom(
-        foregroundColor: AppColors.primaryNavy,
-        side: const BorderSide(color: AppColors.primaryNavy, width: 2),
-        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
-        minimumSize: const Size(0, 48),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        foregroundColor: AppColors.primaryDark,
+        side: const BorderSide(color: AppColors.primaryDark, width: 1.5),
+        padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 30),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
       ),
-      child: Text(text, style: AppTextStyles.button),
+      child: Text(text, style: AppTextStyles.button(color: AppColors.primaryDark)),
     );
   }
 }

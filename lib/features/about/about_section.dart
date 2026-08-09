@@ -14,10 +14,10 @@ class AboutSection extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      color: AppColors.background,
+      color: AppColors.white,
       padding: EdgeInsets.symmetric(
         horizontal: width >= 768 ? 80.0 : 24.0,
-        vertical: width >= 768 ? 100 : 60,
+        vertical: 120,
       ),
       child: Center(
         child: ConstrainedBox(
@@ -25,58 +25,28 @@ class AboutSection extends StatelessWidget {
           child: Column(
             children: [
               const SectionTitle(
-                title: "About Me",
-                subtitle: "Turning ideas into reliable Flutter applications.",
+                title: "ABOUT ME",
+                subtitle: "I turn ideas into reliable digital products.",
               ),
               const SizedBox(height: 80),
               isDesktop
                   ? Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Expanded(flex: 2, child: _buildImage(context)),
-                        const SizedBox(width: 80),
                         Expanded(flex: 3, child: _buildContent(context, isMobile: false)),
+                        const SizedBox(width: 80),
+                        Expanded(flex: 2, child: _buildStats(context)),
                       ],
                     )
                   : Column(
                       children: [
-                        _buildImage(context),
-                        const SizedBox(height: 60),
                         _buildContent(context, isMobile: true),
+                        const SizedBox(height: 60),
+                        _buildStats(context),
                       ],
                     ),
             ],
           ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildImage(BuildContext context) {
-    return Container(
-      height: 450,
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(23),
-        child: Image.asset(
-          PortfolioData.profileImage,
-          fit: BoxFit.cover,
-          errorBuilder: (context, error, stackTrace) {
-            return const Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(Icons.person_outline, color: AppColors.textMuted, size: 100),
-                  SizedBox(height: 10),
-                  Text("Image not found", style: TextStyle(color: AppColors.textMuted)),
-                ],
-              ),
-            );
-          },
         ),
       ),
     );
@@ -87,15 +57,17 @@ class AboutSection extends StatelessWidget {
       crossAxisAlignment: isMobile ? CrossAxisAlignment.center : CrossAxisAlignment.start,
       children: [
         Text(
-          "I’m a Flutter Developer with hands-on experience building mobile applications using Flutter and Dart. My work includes responsive UI development, REST API integration, Firebase services, GPS tracking, push notifications, and AI-powered application features.",
+          "I am a passionate Flutter Developer & Software Engineer dedicated to building thoughtful digital experiences. My approach combines clean architecture with modern technology to deliver high-performance applications that solve real-world problems.",
           textAlign: isMobile ? TextAlign.center : TextAlign.start,
-          style: AppTextStyles.body.copyWith(
-            fontSize: isMobile ? 15 : 16,
-          ),
+          style: AppTextStyles.body(fontSize: 18),
         ),
-        const SizedBox(height: 48),
-        _buildCapabilities(context, isMobile),
-        const SizedBox(height: 48),
+        const SizedBox(height: 32),
+        Text(
+          "With expertise in Flutter development across mobile and web platforms, I focus on creating responsive user interfaces, seamless API integrations, and robust Firebase implementations. I believe in writing scalable code that is easy to maintain and evolve.",
+          textAlign: isMobile ? TextAlign.center : TextAlign.start,
+          style: AppTextStyles.body(fontSize: 18),
+        ),
+        const SizedBox(height: 60),
         ElevatedButton(
           onPressed: () async {
             final uri = Uri.parse(PortfolioData.resumePath);
@@ -104,56 +76,54 @@ class AboutSection extends StatelessWidget {
             }
           },
           style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.primaryNavy,
-            foregroundColor: Colors.white,
-            padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
+            backgroundColor: AppColors.primaryDark,
+            foregroundColor: AppColors.white,
+            padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 28),
             elevation: 0,
-            minimumSize: const Size(0, 48),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
           ),
-          child: const Text("Download Resume", style: AppTextStyles.button),
+          child: Text("DOWNLOAD RESUME", style: AppTextStyles.button()),
         ),
       ],
     );
   }
 
-  Widget _buildCapabilities(BuildContext context, bool isMobile) {
-    return Wrap(
-      spacing: 20,
-      runSpacing: 20,
-      alignment: isMobile ? WrapAlignment.center : WrapAlignment.start,
+  Widget _buildStats(BuildContext context) {
+    return Column(
       children: [
-        _capabilityCard(context, "Flutter Development", Icons.phone_android, isMobile),
-        _capabilityCard(context, "API Integration", Icons.api, isMobile),
-        _capabilityCard(context, "Firebase", Icons.local_fire_department, isMobile),
-        _capabilityCard(context, "Real-time Features", Icons.timer, isMobile),
+        _capabilityCard("Flutter Development", Icons.flutter_dash_outlined),
+        const SizedBox(height: 20),
+        _capabilityCard("Mobile & Web Apps", Icons.devices_outlined),
+        const SizedBox(height: 20),
+        _capabilityCard("Clean Architecture", Icons.architecture_outlined),
+        const SizedBox(height: 20),
+        _capabilityCard("Production Deployment", Icons.rocket_launch_outlined),
       ],
     );
   }
 
-  Widget _capabilityCard(BuildContext context, String title, IconData icon, bool isMobile) {
-    final width = isMobile ? (MediaQuery.of(context).size.width - 68) / 2 : 220.0;
-    // If width is too small for 2 columns, use single column
-    final actualWidth = width < 150 ? double.infinity : width;
-
+  Widget _capabilityCard(String title, IconData icon) {
     return Container(
-      width: actualWidth,
-      padding: const EdgeInsets.all(24),
+      width: double.infinity,
+      padding: const EdgeInsets.all(32),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        color: AppColors.primaryBackground,
+        borderRadius: BorderRadius.circular(4),
         border: Border.all(color: AppColors.border),
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: isMobile ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+      child: Row(
         children: [
-          Icon(icon, color: AppColors.primaryNavy, size: 24),
-          const SizedBox(height: 16),
-          Text(
-            title,
-            textAlign: isMobile ? TextAlign.center : TextAlign.start,
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: AppColors.textPrimary),
+          Icon(icon, color: AppColors.accent, size: 28),
+          const SizedBox(width: 24),
+          Expanded(
+            child: Text(
+              title.toUpperCase(),
+              style: AppTextStyles.body(
+                fontSize: 14, 
+                fontWeight: FontWeight.bold, 
+                color: AppColors.textPrimary,
+              ).copyWith(letterSpacing: 1.5),
+            ),
           ),
         ],
       ),

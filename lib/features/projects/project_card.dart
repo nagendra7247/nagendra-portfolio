@@ -17,144 +17,151 @@ class _ProjectCardState extends State<ProjectCard> {
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
-    final isMobile = width < 768;
     final isFeatured = widget.project.title.contains("Delivery");
 
     return MouseRegion(
       onEnter: (_) => setState(() => _isHovered = true),
       onExit: (_) => setState(() => _isHovered = false),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: isFeatured ? AppColors.primaryNavy : AppColors.border,
-            width: isFeatured ? 2 : 1,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: _isHovered ? 0.08 : 0.03),
-              blurRadius: _isHovered ? 20 : 10,
-              offset: const Offset(0, 4),
+      child: GestureDetector(
+        onTap: () => _showProjectDetails(context),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 400),
+          curve: Curves.easeOutQuart,
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(4),
+            border: Border.all(
+              color: _isHovered ? AppColors.accent : AppColors.border,
+              width: 1,
             ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Mockup Image Area
-            Container(
-              height: isMobile ? 180 : 220,
-              decoration: BoxDecoration(
-                color: AppColors.background,
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(14)),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.primaryDark.withValues(alpha: _isHovered ? 0.08 : 0.02),
+                blurRadius: _isHovered ? 40 : 20,
+                offset: Offset(0, _isHovered ? 20 : 10),
               ),
-              child: Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
+            ],
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Project Image with zoom effect
+              ClipRRect(
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(4)),
+                child: Stack(
                   children: [
-                    Icon(
-                      isFeatured ? Icons.stars : Icons.rocket_launch_outlined,
-                      size: isMobile ? 40 : 48,
-                      color: AppColors.primaryNavy,
-                    ),
-                    const SizedBox(height: 12),
-                    Text(
-                      isFeatured ? "Featured Project" : "Project Mockup",
-                      style: const TextStyle(
-                        color: AppColors.textPrimary,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 13,
+                    AnimatedScale(
+                      scale: _isHovered ? 1.05 : 1.0,
+                      duration: const Duration(milliseconds: 600),
+                      curve: Curves.easeOutQuart,
+                      child: Container(
+                        height: 280,
+                        width: double.infinity,
+                        color: AppColors.secondaryBackground,
+                        child: Center(
+                          child: Icon(
+                            isFeatured ? Icons.stars : Icons.rocket_launch_outlined,
+                            size: 60,
+                            color: AppColors.accent.withValues(alpha: 0.3),
+                          ),
+                        ),
                       ),
+                    ),
+                    // Overlay
+                    if (isFeatured)
+                      Positioned(
+                        top: 20,
+                        right: 20,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                          decoration: const BoxDecoration(
+                            color: AppColors.primaryDark,
+                          ),
+                          child: Text(
+                            "FEATURED WORK",
+                            style: AppTextStyles.body(
+                              fontSize: 10,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.white,
+                            ).copyWith(letterSpacing: 1.5),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              // Content
+              Padding(
+                padding: const EdgeInsets.all(32),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      widget.project.category.toUpperCase(),
+                      style: AppTextStyles.body(
+                        fontSize: 11,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.accent,
+                      ).copyWith(letterSpacing: 2.0),
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      widget.project.title,
+                      style: AppTextStyles.heading(context, fontSize: 24),
+                    ),
+                    const SizedBox(height: 20),
+                    Text(
+                      widget.project.description,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.body(fontSize: 15),
+                    ),
+                    const SizedBox(height: 32),
+                    // Tags
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: widget.project.technologies.take(3).map((tech) {
+                        return Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: AppColors.primaryBackground,
+                            borderRadius: BorderRadius.circular(2),
+                            border: Border.all(color: AppColors.border),
+                          ),
+                          child: Text(
+                            tech,
+                            style: AppTextStyles.body(fontSize: 11, fontWeight: FontWeight.bold),
+                          ),
+                        );
+                      }).toList(),
+                    ),
+                    const SizedBox(height: 40),
+                    // View Button with accent line
+                    Row(
+                      children: [
+                        Text(
+                          "VIEW PROJECT",
+                          style: AppTextStyles.body(
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.textPrimary,
+                          ).copyWith(letterSpacing: 1.5),
+                        ),
+                        const SizedBox(width: 12),
+                        AnimatedContainer(
+                          duration: const Duration(milliseconds: 300),
+                          width: _isHovered ? 40 : 20,
+                          height: 1.5,
+                          color: AppColors.primaryDark,
+                        ),
+                      ],
                     ),
                   ],
                 ),
               ),
-            ),
-            Padding(
-              padding: EdgeInsets.all(isMobile ? 20 : 28),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    widget.project.category.toUpperCase(),
-                    style: const TextStyle(
-                      color: AppColors.primaryNavy,
-                      fontSize: 10,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 1.5,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    widget.project.title,
-                    style: TextStyle(
-                      fontSize: isMobile ? 18 : 20,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.textPrimary,
-                      letterSpacing: -0.5,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    widget.project.description,
-                    maxLines: isMobile ? 3 : 4,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.body.copyWith(
-                      fontSize: isMobile ? 14 : 15,
-                      height: 1.5,
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: widget.project.technologies.take(isMobile ? 3 : 4).map((tech) {
-                      return Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                        decoration: BoxDecoration(
-                          color: AppColors.background,
-                          borderRadius: BorderRadius.circular(4),
-                          border: Border.all(color: AppColors.border),
-                        ),
-                        child: Text(
-                          tech,
-                          style: const TextStyle(
-                            color: AppColors.textSecondary,
-                            fontSize: 11,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      );
-                    }).toList(),
-                  ),
-                  const SizedBox(height: 32),
-                  SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton(
-                      onPressed: () => _showProjectDetails(context),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.primaryNavy,
-                        foregroundColor: Colors.white,
-                        elevation: 0,
-                        padding: const EdgeInsets.symmetric(vertical: 20),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                      ),
-                      child: Text(
-                        "View Project Details", 
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: isMobile ? 14 : 16,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -165,7 +172,7 @@ class _ProjectCardState extends State<ProjectCard> {
       showModalBottomSheet(
         context: context,
         isScrollControlled: true,
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.white,
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
         ),

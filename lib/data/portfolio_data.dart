@@ -4,13 +4,15 @@ import '../models/experience_model.dart';
 import '../models/education_model.dart';
 
 class PortfolioData {
-  static const String name = "Nagendra Thakur";
+  static const String name = "NAGENDRA THAKUR";
   static const String location = "Indore, Vijay Nagar, Madhya Pradesh";
   static const String phone = "+91 8305002179";
   static const String email = "thakurankit5493@gmail.com";
-  static const String title = "Flutter Developer";
+  static const String title = "Flutter Developer & Software Engineer";
   static const String summary =
-      "Flutter Developer with hands-on experience in building scalable mobile applications using Flutter and Dart. Skilled in developing responsive UI, integrating REST APIs, Firebase services, and real-time features like GPS tracking and notifications. Passionate about building high-quality mobile applications and continuously improving development skills.";
+      "I build modern, scalable and high-performance mobile and web applications with Flutter.";
+  static const String heroDescription = 
+      "Building thoughtful digital experiences with Flutter, clean architecture and modern technology.";
 
   static const String resumePath = "data/resume/resume.pdf";
   static const String profileImage = "data/images/profile.jpeg";

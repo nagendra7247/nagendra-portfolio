@@ -15,7 +15,7 @@ class EducationSection extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      color: AppColors.background,
+      color: AppColors.primaryBackground,
       padding: EdgeInsets.symmetric(
         horizontal: width >= 768 ? 80.0 : 24.0,
         vertical: width >= 768 ? 100 : 60,
@@ -26,10 +26,10 @@ class EducationSection extends StatelessWidget {
           child: Column(
             children: [
               const SectionTitle(
-                title: "Education & Soft Skills",
-                subtitle: "My academic background and key professional attributes.",
+                title: "EDUCATION & SKILLS",
+                subtitle: "My academic background and core professional competencies.",
               ),
-              const SizedBox(height: 60),
+              const SizedBox(height: 80),
               isDesktop
                   ? Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -42,7 +42,7 @@ class EducationSection extends StatelessWidget {
                   : Column(
                       children: [
                         _buildEducationList(context, isMobile),
-                        const SizedBox(height: 60),
+                        const SizedBox(height: 80),
                         _buildSoftSkills(context, isMobile),
                       ],
                     ),
@@ -66,8 +66,8 @@ class EducationSection extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 24),
       padding: EdgeInsets.all(isMobile ? 24 : 32),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(4),
         border: Border.all(color: AppColors.border),
       ),
       child: Row(
@@ -76,12 +76,12 @@ class EducationSection extends StatelessWidget {
           Container(
             padding: EdgeInsets.all(isMobile ? 12 : 16),
             decoration: const BoxDecoration(
-              color: AppColors.lightNavyBg,
+              color: AppColors.secondaryBackground,
               shape: BoxShape.circle,
             ),
             child: Icon(
               Icons.school_outlined, 
-              color: AppColors.primaryNavy, 
+              color: AppColors.accent, 
               size: isMobile ? 20 : 24,
             ),
           ),
@@ -91,27 +91,22 @@ class EducationSection extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  edu.period,
-                  style: const TextStyle(
-                    color: AppColors.primaryNavy,
+                  edu.period.toUpperCase(),
+                  style: AppTextStyles.body(
+                    fontSize: 10,
                     fontWeight: FontWeight.bold,
-                    fontSize: 11,
-                    letterSpacing: 1.1,
-                  ),
+                    color: AppColors.accent,
+                  ).copyWith(letterSpacing: 1.5),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 12),
                 Text(
                   edu.degree,
-                  style: TextStyle(
-                    fontSize: isMobile ? 16 : 18, 
-                    fontWeight: FontWeight.bold, 
-                    color: AppColors.textPrimary,
-                  ),
+                  style: AppTextStyles.heading(context, fontSize: isMobile ? 18 : 22),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   edu.institution,
-                  style: const TextStyle(color: AppColors.textSecondary, fontSize: 14),
+                  style: AppTextStyles.body(fontSize: 14),
                 ),
               ],
             ),
@@ -126,38 +121,34 @@ class EducationSection extends StatelessWidget {
       crossAxisAlignment: isMobile ? CrossAxisAlignment.center : CrossAxisAlignment.start,
       children: [
         Text(
-          "Core Competencies",
-          style: TextStyle(
-            fontSize: isMobile ? 20 : 22, 
+          "CORE COMPETENCIES",
+          style: AppTextStyles.body(
+            fontSize: 12, 
             fontWeight: FontWeight.bold, 
-            color: AppColors.textPrimary,
-          ),
+            color: AppColors.accent,
+          ).copyWith(letterSpacing: 1.5),
         ),
         const SizedBox(height: 32),
         Wrap(
-          spacing: 10,
-          runSpacing: 10,
+          spacing: 12,
+          runSpacing: 12,
           alignment: isMobile ? WrapAlignment.center : WrapAlignment.start,
           children: PortfolioData.softSkills.map((skill) {
             return Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
               decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(8),
+                color: AppColors.white,
+                borderRadius: BorderRadius.circular(4),
                 border: Border.all(color: AppColors.border),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.check_circle, size: 16, color: AppColors.primaryNavy),
-                  const SizedBox(width: 10),
+                  const Icon(Icons.check_circle_outline, size: 16, color: AppColors.accent),
+                  const SizedBox(width: 12),
                   Text(
                     skill, 
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w600, 
-                      color: AppColors.textPrimary,
-                      fontSize: 13,
-                    ),
+                    style: AppTextStyles.body(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
                   ),
                 ],
               ),
