@@ -3,7 +3,7 @@ import '../../widgets/navbar.dart';
 import '../../widgets/footer.dart';
 import '../../core/responsive/responsive_layout.dart';
 import '../hero/hero_section.dart';
-import '../about/about_section.dart';
+import '../hero/achievement_section.dart';
 import '../skills/skills_section.dart';
 import '../experience/experience_section.dart';
 import '../projects/projects_section.dart';
@@ -22,7 +22,7 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   final ScrollController _scrollController = ScrollController();
   final GlobalKey _heroKey = GlobalKey();
-  final GlobalKey _aboutKey = GlobalKey();
+  final GlobalKey _achievementKey = GlobalKey();
   final GlobalKey _skillsKey = GlobalKey();
   final GlobalKey _projectsKey = GlobalKey();
   final GlobalKey _experienceKey = GlobalKey();
@@ -47,7 +47,7 @@ class _HomePageState extends State<HomePage> {
     if (context != null) {
       final box = context.findRenderObject() as RenderBox;
       final position = box.localToGlobal(Offset.zero).dy;
-      final offset = _scrollController.offset + position - 80;
+      final offset = _scrollController.offset + position - 76;
 
       _scrollController.animateTo(
         offset,
@@ -70,12 +70,12 @@ class _HomePageState extends State<HomePage> {
       backgroundColor: AppColors.primaryBackground,
       extendBodyBehindAppBar: true,
       appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(80),
+        preferredSize: const Size.fromHeight(76),
         child: Navbar(
           onNavTap: (index) {
             switch (index) {
               case 0: _scrollToSection(_heroKey); break;
-              case 1: _scrollToSection(_aboutKey); break;
+              case 1: _scrollToSection(_achievementKey); break;
               case 2: _scrollToSection(_skillsKey); break;
               case 3: _scrollToSection(_projectsKey); break;
               case 4: _scrollToSection(_experienceKey); break;
@@ -89,7 +89,7 @@ class _HomePageState extends State<HomePage> {
               onNavTap: (index) {
                 switch (index) {
                   case 0: _scrollToSection(_heroKey); break;
-                  case 1: _scrollToSection(_aboutKey); break;
+                  case 1: _scrollToSection(_achievementKey); break;
                   case 2: _scrollToSection(_skillsKey); break;
                   case 3: _scrollToSection(_projectsKey); break;
                   case 4: _scrollToSection(_experienceKey); break;
@@ -106,8 +106,9 @@ class _HomePageState extends State<HomePage> {
                   onPressed: () => _scrollController.animateTo(0,
                       duration: const Duration(milliseconds: 600),
                       curve: Curves.easeOutQuart),
-                  backgroundColor: AppColors.primaryDark,
-                  child: const Icon(Icons.arrow_upward, color: Colors.white),
+                  backgroundColor: AppColors.accent,
+                  foregroundColor: AppColors.primaryBackground,
+                  child: const Icon(Icons.arrow_upward_rounded),
                 )
               : const SizedBox.shrink();
         },
@@ -121,7 +122,7 @@ class _HomePageState extends State<HomePage> {
               onViewWorkTap: () => _scrollToSection(_projectsKey),
               onContactTap: () => _scrollToSection(_contactKey),
             ),
-            AboutSection(key: _aboutKey),
+            AchievementSection(key: _achievementKey),
             SkillsSection(key: _skillsKey),
             const ServicesSection(),
             ProjectsSection(key: _projectsKey),
@@ -132,7 +133,7 @@ class _HomePageState extends State<HomePage> {
               onNavTap: (index) {
                 switch (index) {
                   case 0: _scrollToSection(_heroKey); break;
-                  case 1: _scrollToSection(_aboutKey); break;
+                  case 1: _scrollToSection(_achievementKey); break;
                   case 2: _scrollToSection(_skillsKey); break;
                   case 3: _scrollToSection(_projectsKey); break;
                   case 4: _scrollToSection(_experienceKey); break;

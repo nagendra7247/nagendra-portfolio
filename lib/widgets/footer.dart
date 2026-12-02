@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../app/theme/app_colors.dart';
 import '../data/portfolio_data.dart';
@@ -8,6 +9,14 @@ class Footer extends StatelessWidget {
 
   const Footer({super.key, this.onNavTap});
 
+  Future<void> _launchURL(String url) async {
+    if (url.isEmpty) return;
+    final uri = Uri.parse(url);
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
@@ -15,7 +24,7 @@ class Footer extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      color: AppColors.primaryDark,
+      color: AppColors.primaryBackground,
       padding: EdgeInsets.symmetric(
         vertical: isMobile ? 48 : 64, 
         horizontal: 24,
@@ -27,25 +36,40 @@ class Footer extends StatelessWidget {
             children: [
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          PortfolioData.name,
-                          style: AppTextStyles.heading(
-                            context, 
-                            fontSize: 16, 
-                            color: AppColors.white,
-                          ).copyWith(letterSpacing: 2.0),
+                        Row(
+                          children: [
+                            const FaIcon(FontAwesomeIcons.flutter, color: AppColors.accent, size: 18),
+                            const SizedBox(width: 8),
+                            Text(
+                              PortfolioData.name,
+                              style: AppTextStyles.heading(
+                                context,
+                                fontSize: 18,
+                                color: AppColors.textPrimary,
+                              ),
+                            ),
+                          ],
                         ),
-                        const SizedBox(height: 8),
+                        const SizedBox(height: 6),
                         Text(
                           PortfolioData.title,
                           style: AppTextStyles.body(
                             fontSize: 13, 
-                            color: AppColors.white.withValues(alpha: 0.4),
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          "Indore, Madhya Pradesh, India",
+                          style: AppTextStyles.body(
+                            fontSize: 12,
+                            color: AppColors.textMuted,
                           ),
                         ),
                       ],
@@ -56,7 +80,7 @@ class Footer extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 32),
-              const Divider(color: Colors.white10),
+              const Divider(color: AppColors.border),
               const SizedBox(height: 32),
               if (isMobile) ...[
                 _buildSocialLinks(),
@@ -67,22 +91,26 @@ class Footer extends StatelessWidget {
                 children: [
                   Text(
                     "© ${DateTime.now().year} NAGENDRA THAKUR. ALL RIGHTS RESERVED.",
-                    style: TextStyle(
-                      color: AppColors.white.withValues(alpha: 0.25),
-                      fontSize: 10,
-                      fontWeight: FontWeight.bold,
-                      letterSpacing: 0.8,
+                    style: AppTextStyles.body(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.textMuted,
                     ),
                   ),
                   if (!isMobile)
-                    Text(
-                      "BUILT WITH FLUTTER",
-                      style: TextStyle(
-                        color: AppColors.white.withValues(alpha: 0.25),
-                        fontSize: 10,
-                        fontWeight: FontWeight.bold,
-                        letterSpacing: 0.8,
-                      ),
+                    Row(
+                      children: [
+                        const FaIcon(FontAwesomeIcons.flutter, size: 12, color: AppColors.accent),
+                        const SizedBox(width: 6),
+                        Text(
+                          "ENGINEERED WITH FLUTTER WEB",
+                          style: AppTextStyles.body(
+                            fontSize: 11,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.accent,
+                          ),
+                        ),
+                      ],
                     ),
                 ],
               ),
@@ -97,33 +125,28 @@ class Footer extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        _footerLink("GITHUB", () => _launchURL(PortfolioData.githubUrl)),
-        const SizedBox(width: 24),
         _footerLink("LINKEDIN", () => _launchURL(PortfolioData.linkedinUrl)),
-        const SizedBox(width: 24),
-        _footerLink("EMAIL", () => _launchURL("mailto:${PortfolioData.email}")),
+        const SizedBox(width: 20),
+        _footerLink("GITHUB", () => _launchURL(PortfolioData.githubUrl)),
+        const SizedBox(width: 20),
+        _footerLink("EMAIL", () => _launchURL(PortfolioData.emailUrl)),
+        const SizedBox(width: 20),
+        _footerLink("CALL", () => _launchURL(PortfolioData.phoneUrl)),
       ],
     );
-  }
-
-  Future<void> _launchURL(String url) async {
-    if (url.isEmpty) return;
-    final uri = Uri.parse(url);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri);
-    }
   }
 
   Widget _footerLink(String text, VoidCallback onTap) {
     return InkWell(
       onTap: onTap,
+      borderRadius: BorderRadius.circular(4),
       child: Text(
         text,
         style: const TextStyle(
-          color: Colors.white60, 
+          color: AppColors.textSecondary,
           fontWeight: FontWeight.bold,
-          fontSize: 10,
-          letterSpacing: 1.2,
+          fontSize: 11,
+          letterSpacing: 1.0,
         ),
       ),
     );

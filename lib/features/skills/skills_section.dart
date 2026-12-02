@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../../app/theme/app_colors.dart';
+import '../../data/portfolio_data.dart';
 import '../../widgets/section_title.dart';
 
 class SkillsSection extends StatelessWidget {
@@ -11,7 +13,7 @@ class SkillsSection extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      color: AppColors.secondaryBackground,
+      color: AppColors.primaryBackground,
       padding: EdgeInsets.symmetric(
         horizontal: width >= 768 ? 80.0 : 24.0,
         vertical: width >= 1024 ? 80 : (width >= 768 ? 64 : 56),
@@ -23,52 +25,32 @@ class SkillsSection extends StatelessWidget {
             children: [
               const SectionTitle(
                 title: "TECHNICAL SKILLS",
-                subtitle: "The tools and technologies I use to bring ideas to life.",
+                subtitle: "Core technical expertise and framework capabilities.",
               ),
-              const SizedBox(height: 56),
+              const SizedBox(height: 48),
               LayoutBuilder(
                 builder: (context, constraints) {
-                  final crossAxisCount = constraints.maxWidth > 1000 ? 4 : (constraints.maxWidth > 600 ? 2 : 1);
-                  return GridView.builder(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: 4,
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: crossAxisCount,
-                      crossAxisSpacing: 20,
-                      mainAxisSpacing: 20,
-                      childAspectRatio: 0.9,
-                    ),
-                    itemBuilder: (context, index) {
-                      switch (index) {
-                        case 0:
-                          return _buildSkillCard(
-                            "Mobile Development",
-                            ["Flutter", "Dart", "Android", "iOS"],
-                            Icons.phone_android_outlined,
-                          );
-                        case 1:
-                          return _buildSkillCard(
-                            "Backend & Services",
-                            ["Firebase", "REST APIs", "Authentication", "Cloud Services"],
-                            Icons.cloud_outlined,
-                          );
-                        case 2:
-                          return _buildSkillCard(
-                            "Development Tools",
-                            ["Git", "GitHub", "Android Studio", "VS Code"],
-                            Icons.build_outlined,
-                          );
-                        case 3:
-                          return _buildSkillCard(
-                            "Architecture",
-                            ["Clean Architecture", "State Management", "API Integration", "Responsive UI"],
-                            Icons.architecture_outlined,
-                          );
-                        default:
-                          return const SizedBox();
-                      }
-                    },
+                  final crossAxisCount = constraints.maxWidth > 1000
+                      ? 4
+                      : (constraints.maxWidth > 650 ? 2 : 1);
+                  final cardWidth = (constraints.maxWidth - ((crossAxisCount - 1) * 20)) / crossAxisCount;
+
+                  final categories = PortfolioData.categorizedSkills.entries.toList();
+
+                  return Wrap(
+                    spacing: 20,
+                    runSpacing: 20,
+                    children: categories.map((entry) {
+                      return SizedBox(
+                        width: cardWidth,
+                        child: _buildCategoryCard(
+                          context,
+                          category: entry.key,
+                          skills: entry.value,
+                          icon: _getCategoryIcon(entry.key),
+                        ),
+                      );
+                    }).toList(),
                   );
                 },
               ),
@@ -79,71 +61,102 @@ class SkillsSection extends StatelessWidget {
     );
   }
 
-  Widget _buildSkillCard(String title, List<String> skills, IconData icon) {
+  dynamic _getCategoryIcon(String category) {
+    switch (category) {
+      case "Programming":
+        return FontAwesomeIcons.code;
+      case "Framework":
+        return FontAwesomeIcons.flutter;
+      case "State Management":
+        return FontAwesomeIcons.diagramProject;
+      case "Backend & APIs":
+        return FontAwesomeIcons.networkWired;
+      case "Firebase":
+        return FontAwesomeIcons.fire;
+      case "Maps & Location":
+        return FontAwesomeIcons.locationDot;
+      case "Integrations":
+        return FontAwesomeIcons.link;
+      case "Tools":
+        return FontAwesomeIcons.wrench;
+      default:
+        return FontAwesomeIcons.cubes;
+    }
+  }
+
+  Widget _buildCategoryCard(
+    BuildContext context, {
+    required String category,
+    required List<String> skills,
+    required dynamic icon,
+  }) {
     return Container(
+      height: 210,
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(4),
-        border: Border.all(color: AppColors.border.withValues(alpha: 0.5)),
+        color: AppColors.surfaceDark,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.border),
         boxShadow: [
           BoxShadow(
-            color: AppColors.primaryDark.withValues(alpha: 0.02),
+            color: Colors.black.withValues(alpha: 0.15),
             blurRadius: 16,
-            offset: const Offset(0, 8),
+            offset: const Offset(0, 4),
           ),
         ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              color: AppColors.primaryBackground,
-              borderRadius: BorderRadius.circular(4),
-            ),
-            child: Icon(icon, color: AppColors.accent, size: 22),
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: AppColors.accent.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: FaIcon(icon, size: 18, color: AppColors.accent),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Text(
+                  category.toUpperCase(),
+                  style: AppTextStyles.body(
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.textPrimary,
+                  ).copyWith(letterSpacing: 0.8),
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 16),
-          Text(
-            title.toUpperCase(),
-            style: AppTextStyles.body(
-              fontSize: 13, 
-              fontWeight: FontWeight.bold, 
-              color: AppColors.textPrimary,
-            ).copyWith(letterSpacing: 0.5),
-          ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 18),
           Expanded(
-            child: ListView.builder(
-              shrinkWrap: true,
+            child: SingleChildScrollView(
               physics: const NeverScrollableScrollPhysics(),
-              itemCount: skills.length,
-              itemBuilder: (context, index) {
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 4,
-                        height: 4,
-                        decoration: const BoxDecoration(
-                          color: AppColors.accent,
-                          shape: BoxShape.circle,
-                        ),
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: skills.map((skill) {
+                  return Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: AppColors.cardDark,
+                      borderRadius: BorderRadius.circular(6),
+                      border: Border.all(color: AppColors.border),
+                    ),
+                    child: Text(
+                      skill,
+                      style: AppTextStyles.body(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.textSecondary,
                       ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Text(
-                          skills[index],
-                          style: AppTextStyles.body(fontSize: 13),
-                        ),
-                      ),
-                    ],
-                  ),
-                );
-              },
+                    ),
+                  );
+                }).toList(),
+              ),
             ),
           ),
         ],

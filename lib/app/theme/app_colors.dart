@@ -2,30 +2,45 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppColors {
-  // Primary background: Warm Ivory
-  static const Color primaryBackground = Color(0xFFF5F1EA);
-  // Secondary background: Slightly deeper ivory
-  static const Color secondaryBackground = Color(0xFFEAE3D8);
-  // Primary dark: Charcoal
-  static const Color primaryDark = Color(0xFF171717);
-  // Secondary dark: Lighter charcoal
-  static const Color secondaryDark = Color(0xFF2B2926);
-  // Accent: Muted Gold/Brown
-  static const Color accent = Color(0xFF8A6A45);
-  // Light accent
-  static const Color lightAccent = Color(0xFFB79A73);
+  // Deep obsidian slate background palette
+  static const Color primaryBackground = Color(0xFF0B0F17);
+  static const Color secondaryBackground = Color(0xFF111827);
+  static const Color surfaceDark = Color(0xFF161F2E);
+  static const Color cardDark = Color(0xFF1E293B);
   
-  static const Color textPrimary = Color(0xFF171717);
-  static const Color textSecondary = Color(0xFF68635D);
+  // Accents
+  static const Color accent = Color(0xFF38BDF8);       // Electric Sky Blue
+  static const Color accentSecondary = Color(0xFF818CF8); // Soft Indigo
+  static const Color accentGold = Color(0xFFF59E0B);    // Amber Gold (Achievements)
+  static const Color accentEmerald = Color(0xFF10B981); // Emerald Green (Available Badge)
+  static const Color lightAccent = Color(0xFF7DD3FC);
+
+  // Neutral Colors
+  static const Color primaryDark = Color(0xFF0B0F17);
+  static const Color textPrimary = Color(0xFFF8FAFC);
+  static const Color textSecondary = Color(0xFF94A3B8);
+  static const Color textMuted = Color(0xFF64748B);
   static const Color white = Color(0xFFFFFFFF);
-  static const Color border = Color(0xFFDED9D1);
+  static const Color border = Color(0x1F94A3B8);        // Subtle Slate Border
+  static const Color borderHighlight = Color(0x6638BDF8);
 }
 
 class AppTextStyles {
+  static TextStyle heroHeading(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
+    return GoogleFonts.plusJakartaSans(
+      fontSize: width > 1200 ? 76 : (width > 768 ? 56 : 38),
+      fontWeight: FontWeight.w800,
+      color: AppColors.textPrimary,
+      height: 1.1,
+      letterSpacing: -1.5,
+    );
+  }
+
   static TextStyle heading(BuildContext context, {double fontSize = 32, Color? color}) {
-    return GoogleFonts.playfairDisplay(
+    return GoogleFonts.plusJakartaSans(
       fontSize: fontSize,
-      fontWeight: FontWeight.bold,
+      fontWeight: FontWeight.w700,
       color: color ?? AppColors.textPrimary,
       height: 1.2,
       letterSpacing: -0.5,
@@ -35,7 +50,7 @@ class AppTextStyles {
   static TextStyle subHeading(BuildContext context, {double fontSize = 18, Color? color}) {
     return GoogleFonts.inter(
       fontSize: fontSize,
-      fontWeight: FontWeight.w500,
+      fontWeight: FontWeight.w600,
       color: color ?? AppColors.textSecondary,
       height: 1.4,
       letterSpacing: 0.2,
@@ -52,22 +67,11 @@ class AppTextStyles {
   }
 
   static TextStyle button({Color? color}) {
-    return GoogleFonts.inter(
-      fontSize: 14,
-      fontWeight: FontWeight.w600,
+    return GoogleFonts.plusJakartaSans(
+      fontSize: 13,
+      fontWeight: FontWeight.w700,
       color: color ?? AppColors.white,
-      letterSpacing: 1.0,
-    );
-  }
-
-  static TextStyle heroHeading(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
-    return GoogleFonts.playfairDisplay(
-      fontSize: width > 1200 ? 84 : (width > 768 ? 64 : 42),
-      fontWeight: FontWeight.w900,
-      color: AppColors.textPrimary,
-      height: 1.1,
-      letterSpacing: -2.0,
+      letterSpacing: 0.8,
     );
   }
 }

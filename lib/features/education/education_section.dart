@@ -26,8 +26,8 @@ class EducationSection extends StatelessWidget {
           child: Column(
             children: [
               const SectionTitle(
-                title: "EDUCATION & SKILLS",
-                subtitle: "My academic background and core professional competencies.",
+                title: "EDUCATION & COMPETENCIES",
+                subtitle: "Academic foundation and core professional strengths.",
               ),
               const SizedBox(height: 56),
               isDesktop
@@ -35,14 +35,14 @@ class EducationSection extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Expanded(flex: 3, child: _buildEducationList(context, isMobile)),
-                        const SizedBox(width: 64),
+                        const SizedBox(width: 50),
                         Expanded(flex: 2, child: _buildSoftSkills(context, isMobile)),
                       ],
                     )
                   : Column(
                       children: [
                         _buildEducationList(context, isMobile),
-                        const SizedBox(height: 56),
+                        const SizedBox(height: 48),
                         _buildSoftSkills(context, isMobile),
                       ],
                     ),
@@ -64,28 +64,28 @@ class EducationSection extends StatelessWidget {
   Widget _educationCard(BuildContext context, Education edu, bool isMobile) {
     return Container(
       margin: const EdgeInsets.only(bottom: 20),
-      padding: EdgeInsets.all(isMobile ? 24 : 28),
+      padding: EdgeInsets.all(isMobile ? 20 : 24),
       decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(4),
+        color: AppColors.surfaceDark,
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.border),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            padding: EdgeInsets.all(isMobile ? 12 : 14),
-            decoration: const BoxDecoration(
-              color: AppColors.secondaryBackground,
-              shape: BoxShape.circle,
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: AppColors.cardDark,
+              borderRadius: BorderRadius.circular(8),
             ),
-            child: Icon(
+            child: const Icon(
               Icons.school_outlined, 
               color: AppColors.accent, 
-              size: isMobile ? 20 : 22,
+              size: 22,
             ),
           ),
-          const SizedBox(width: 20),
+          const SizedBox(width: 16),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -93,12 +93,12 @@ class EducationSection extends StatelessWidget {
                 Text(
                   edu.period.toUpperCase(),
                   style: AppTextStyles.body(
-                    fontSize: 10,
+                    fontSize: 11,
                     fontWeight: FontWeight.bold,
                     color: AppColors.accent,
-                  ).copyWith(letterSpacing: 1.2),
+                  ).copyWith(letterSpacing: 1.0),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 6),
                 Text(
                   edu.degree,
                   style: AppTextStyles.heading(context, fontSize: isMobile ? 18 : 20),
@@ -106,7 +106,7 @@ class EducationSection extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   edu.institution,
-                  style: AppTextStyles.body(fontSize: 14),
+                  style: AppTextStyles.body(fontSize: 14, color: AppColors.textSecondary),
                 ),
               ],
             ),
@@ -117,45 +117,48 @@ class EducationSection extends StatelessWidget {
   }
 
   Widget _buildSoftSkills(BuildContext context, bool isMobile) {
-    return Column(
-      crossAxisAlignment: isMobile ? CrossAxisAlignment.center : CrossAxisAlignment.start,
-      children: [
-        Text(
-          "CORE COMPETENCIES",
-          style: AppTextStyles.body(
-            fontSize: 11, 
-            fontWeight: FontWeight.bold, 
-            color: AppColors.accent,
-          ).copyWith(letterSpacing: 1.2),
-        ),
-        const SizedBox(height: 24),
-        Wrap(
-          spacing: 10,
-          runSpacing: 10,
-          alignment: isMobile ? WrapAlignment.center : WrapAlignment.start,
-          children: PortfolioData.softSkills.map((skill) {
-            return Container(
-              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-              decoration: BoxDecoration(
-                color: AppColors.white,
-                borderRadius: BorderRadius.circular(4),
-                border: Border.all(color: AppColors.border),
-              ),
+    return Container(
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceDark,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "ENGINEERING COMPETENCIES",
+            style: AppTextStyles.body(
+              fontSize: 11,
+              fontWeight: FontWeight.bold,
+              color: AppColors.accent,
+            ).copyWith(letterSpacing: 1.2),
+          ),
+          const SizedBox(height: 20),
+          ...PortfolioData.softSkills.map((skill) {
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 12),
               child: Row(
-                mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.check_circle_outline, size: 14, color: AppColors.accent),
-                  const SizedBox(width: 10),
-                  Text(
-                    skill, 
-                    style: AppTextStyles.body(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
+                  const Icon(Icons.check_circle_rounded, size: 16, color: AppColors.accentEmerald),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      skill,
+                      style: AppTextStyles.body(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.textPrimary,
+                      ),
+                    ),
                   ),
                 ],
               ),
             );
-          }).toList(),
-        ),
-      ],
+          }),
+        ],
+      ),
     );
   }
 }

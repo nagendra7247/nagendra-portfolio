@@ -14,7 +14,14 @@ class ProjectsSection extends StatefulWidget {
 
 class _ProjectsSectionState extends State<ProjectsSection> {
   String _selectedFilter = "All";
-  final List<String> _filters = ["All", "Flutter", "Logistics", "AI", "Firebase", "API"];
+  final List<String> _filters = [
+    "All",
+    "Logistics",
+    "Web Integration",
+    "Community",
+    "AI",
+    "Health"
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -22,8 +29,8 @@ class _ProjectsSectionState extends State<ProjectsSection> {
 
     List<Project> filteredProjects = PortfolioData.projects.where((project) {
       if (_selectedFilter == "All") return true;
-      return project.category.contains(_selectedFilter) || 
-             project.technologies.any((tech) => tech.contains(_selectedFilter));
+      return project.category.toLowerCase().contains(_selectedFilter.toLowerCase()) ||
+          project.technologies.any((tech) => tech.toLowerCase().contains(_selectedFilter.toLowerCase()));
     }).toList();
 
     return Container(
@@ -35,16 +42,16 @@ class _ProjectsSectionState extends State<ProjectsSection> {
       ),
       child: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1300),
+          constraints: const BoxConstraints(maxWidth: 1200),
           child: Column(
             children: [
               const SectionTitle(
-                title: "SELECTED WORK",
-                subtitle: "A collection of digital products built with thoughtful precision.",
+                title: "FEATURED PROJECTS",
+                subtitle: "Real-world mobile & web applications delivered for production.",
               ),
-              const SizedBox(height: 48),
+              const SizedBox(height: 40),
               _buildFilters(),
-              const SizedBox(height: 56),
+              const SizedBox(height: 48),
               _buildProjectGrid(filteredProjects),
             ],
           ),
@@ -55,30 +62,32 @@ class _ProjectsSectionState extends State<ProjectsSection> {
 
   Widget _buildFilters() {
     return Wrap(
-      spacing: 12,
-      runSpacing: 12,
+      spacing: 10,
+      runSpacing: 10,
       alignment: WrapAlignment.center,
       children: _filters.map((filter) {
         final isSelected = _selectedFilter == filter;
         return InkWell(
           onTap: () => setState(() => _selectedFilter = filter),
-          child: Container(
+          borderRadius: BorderRadius.circular(20),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
             decoration: BoxDecoration(
-              color: isSelected ? AppColors.primaryDark : AppColors.white,
-              borderRadius: BorderRadius.circular(4),
+              color: isSelected ? AppColors.accent : AppColors.surfaceDark,
+              borderRadius: BorderRadius.circular(20),
               border: Border.all(
-                color: isSelected ? AppColors.primaryDark : AppColors.border,
+                color: isSelected ? AppColors.accent : AppColors.border,
                 width: 1,
               ),
             ),
             child: Text(
               filter.toUpperCase(),
               style: AppTextStyles.body(
-                fontSize: 10,
+                fontSize: 11,
                 fontWeight: FontWeight.bold,
-                color: isSelected ? AppColors.white : AppColors.textSecondary,
-              ).copyWith(letterSpacing: 1.2),
+                color: isSelected ? AppColors.primaryBackground : AppColors.textSecondary,
+              ).copyWith(letterSpacing: 1.0),
             ),
           ),
         );
@@ -91,7 +100,7 @@ class _ProjectsSectionState extends State<ProjectsSection> {
       builder: (context, constraints) {
         final width = constraints.maxWidth;
         final crossAxisCount = width > 900 ? 2 : 1;
-        final spacing = width > 768 ? 32.0 : 24.0;
+        final spacing = width > 768 ? 24.0 : 16.0;
         final cardWidth = (width - (spacing * (crossAxisCount - 1))) / crossAxisCount;
 
         return Wrap(

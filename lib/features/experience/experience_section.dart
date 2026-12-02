@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../../app/theme/app_colors.dart';
 import '../../data/portfolio_data.dart';
 import '../../widgets/section_title.dart';
@@ -20,23 +21,20 @@ class ExperienceSection extends StatelessWidget {
       ),
       child: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1200),
+          constraints: const BoxConstraints(maxWidth: 1000),
           child: Column(
             children: [
               const SectionTitle(
                 title: "PROFESSIONAL EXPERIENCE",
-                subtitle: "My technical journey building production-grade Flutter applications.",
+                subtitle: "Track record in engineering cross-platform Flutter applications.",
               ),
-              const SizedBox(height: 72),
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 800),
-                child: Column(
-                  children: PortfolioData.experiences
-                      .asMap()
-                      .entries
-                      .map((entry) => _buildExperienceItem(context, entry.value, entry.key == 0))
-                      .toList(),
-                ),
+              const SizedBox(height: 60),
+              Column(
+                children: PortfolioData.experiences
+                    .asMap()
+                    .entries
+                    .map((entry) => _buildExperienceCard(context, entry.value, entry.key == 0))
+                    .toList(),
               ),
             ],
           ),
@@ -45,69 +43,148 @@ class ExperienceSection extends StatelessWidget {
     );
   }
 
-  Widget _buildExperienceItem(BuildContext context, Experience exp, bool isCurrent) {
-    return IntrinsicHeight(
-      child: Row(
+  Widget _buildExperienceCard(BuildContext context, Experience exp, bool isCurrent) {
+    final responsibilitiesList = exp.description
+        .split('. ')
+        .where((s) => s.trim().isNotEmpty)
+        .map((s) => s.endsWith('.') ? s : '$s.')
+        .toList();
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 32),
+      padding: const EdgeInsets.all(28),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceDark,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: isCurrent ? AppColors.accent.withValues(alpha: 0.5) : AppColors.border,
+          width: isCurrent ? 1.5 : 1.0,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.2),
+            blurRadius: 16,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Timeline
-          Column(
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                width: 10,
-                height: 10,
+                padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: isCurrent ? AppColors.accent : AppColors.secondaryBackground,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: AppColors.accent, width: 2),
+                  color: isCurrent
+                      ? AppColors.accent.withValues(alpha: 0.15)
+                      : AppColors.cardDark,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: FaIcon(
+                  FontAwesomeIcons.briefcase,
+                  size: 20,
+                  color: isCurrent ? AppColors.accent : AppColors.textSecondary,
                 ),
               ),
+              const SizedBox(width: 16),
               Expanded(
-                child: Container(
-                  width: 1,
-                  color: AppColors.accent.withValues(alpha: 0.25),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Flexible(
+                          child: Text(
+                            exp.title,
+                            style: AppTextStyles.heading(context, fontSize: 22),
+                          ),
+                        ),
+                        if (isCurrent)
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                            decoration: BoxDecoration(
+                              color: AppColors.accentEmerald.withValues(alpha: 0.15),
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: Text(
+                              "PRESENT",
+                              style: AppTextStyles.body(
+                                fontSize: 10,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.accentEmerald,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      exp.company,
+                      style: AppTextStyles.body(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.accent,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
           ),
-          const SizedBox(width: 32),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.only(bottom: 48),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    exp.period.toUpperCase(),
-                    style: AppTextStyles.body(
-                      fontSize: 11,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.accent,
-                    ).copyWith(letterSpacing: 1.2),
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    exp.title,
-                    style: AppTextStyles.heading(context, fontSize: 20),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    exp.company,
-                    style: AppTextStyles.body(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.textPrimary,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    exp.description,
-                    style: AppTextStyles.body(fontSize: 15),
-                  ),
-                ],
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              const Icon(Icons.calendar_month, size: 14, color: AppColors.textMuted),
+              const SizedBox(width: 6),
+              Text(
+                exp.period,
+                style: AppTextStyles.body(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.textMuted,
+                ),
               ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          const Divider(color: AppColors.border),
+          const SizedBox(height: 16),
+          Text(
+            "Key Responsibilities & Contributions:",
+            style: AppTextStyles.body(
+              fontSize: 13,
+              fontWeight: FontWeight.bold,
+              color: AppColors.textPrimary,
             ),
           ),
+          const SizedBox(height: 12),
+          ...responsibilitiesList.map((resp) => Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      margin: const EdgeInsets.only(top: 8),
+                      width: 6,
+                      height: 6,
+                      decoration: const BoxDecoration(
+                        color: AppColors.accent,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        resp,
+                        style: AppTextStyles.body(fontSize: 14, color: AppColors.textSecondary),
+                      ),
+                    ),
+                  ],
+                ),
+              )),
         ],
       ),
     );

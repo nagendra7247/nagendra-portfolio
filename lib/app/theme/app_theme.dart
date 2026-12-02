@@ -4,23 +4,23 @@ import 'app_colors.dart';
 
 class AppTheme {
   static ThemeData lightTheme = ThemeData(
-    brightness: Brightness.light,
+    brightness: Brightness.dark,
     primaryColor: AppColors.accent,
     scaffoldBackgroundColor: AppColors.primaryBackground,
-    colorScheme: const ColorScheme.light(
-      primary: AppColors.primaryDark,
-      secondary: AppColors.accent,
-      surface: AppColors.white,
-      onPrimary: AppColors.white,
+    colorScheme: const ColorScheme.dark(
+      primary: AppColors.accent,
+      secondary: AppColors.accentSecondary,
+      surface: AppColors.surfaceDark,
+      onPrimary: AppColors.primaryBackground,
       onSecondary: AppColors.white,
       onSurface: AppColors.textPrimary,
     ),
-    textTheme: GoogleFonts.interTextTheme().copyWith(
-      displayLarge: GoogleFonts.playfairDisplay(
+    textTheme: GoogleFonts.interTextTheme(ThemeData.dark().textTheme).copyWith(
+      displayLarge: GoogleFonts.plusJakartaSans(
         color: AppColors.textPrimary,
-        fontWeight: FontWeight.w900,
+        fontWeight: FontWeight.w800,
       ),
-      displayMedium: GoogleFonts.playfairDisplay(
+      displayMedium: GoogleFonts.plusJakartaSans(
         color: AppColors.textPrimary,
         fontWeight: FontWeight.bold,
       ),

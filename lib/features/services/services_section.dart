@@ -11,7 +11,7 @@ class ServicesSection extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      color: AppColors.white,
+      color: AppColors.secondaryBackground,
       padding: EdgeInsets.symmetric(
         horizontal: width >= 768 ? 80.0 : 24.0,
         vertical: width >= 1024 ? 80 : (width >= 768 ? 64 : 56),
@@ -22,34 +22,71 @@ class ServicesSection extends StatelessWidget {
           child: Column(
             children: [
               const SectionTitle(
-                title: "WHAT I CAN BUILD",
-                subtitle: "Comprehensive solutions tailored to modern digital needs.",
+                title: "SOLUTIONS & SERVICES",
+                subtitle: "Production engineering capabilities for cross-platform products.",
               ),
-              const SizedBox(height: 56),
+              const SizedBox(height: 48),
               LayoutBuilder(
                 builder: (context, constraints) {
-                  final crossAxisCount = constraints.maxWidth > 1000 ? 3 : (constraints.maxWidth > 600 ? 2 : 1);
-                  return GridView.builder(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: 6,
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: crossAxisCount,
-                      crossAxisSpacing: 20,
-                      mainAxisSpacing: 20,
-                      childAspectRatio: constraints.maxWidth > 1000 ? 1.5 : 1.3,
-                    ),
-                    itemBuilder: (context, index) {
-                      final services = [
-                        {"title": "Flutter Mobile Apps", "id": "01"},
-                        {"title": "Flutter Web Applications", "id": "02"},
-                        {"title": "API & Firebase Integration", "id": "03"},
-                        {"title": "UI Implementation", "id": "04"},
-                        {"title": "App Deployment", "id": "05"},
-                        {"title": "Existing App Improvements", "id": "06"},
-                      ];
-                      return _buildServiceCard(context, services[index]["title"]!, services[index]["id"]!);
+                  final crossAxisCount = constraints.maxWidth > 1000
+                      ? 3
+                      : (constraints.maxWidth > 600 ? 2 : 1);
+                  final cardWidth = (constraints.maxWidth - ((crossAxisCount - 1) * 20)) / crossAxisCount;
+
+                  final services = [
+                    {
+                      "title": "Flutter Mobile Apps",
+                      "desc": "Cross-platform mobile applications for Android & iOS built with clean Dart architecture.",
+                      "id": "01",
+                      "icon": Icons.phone_android_rounded
                     },
+                    {
+                      "title": "Flutter Web Development",
+                      "desc": "Responsive multi-device web applications with optimized rendering & deep linking.",
+                      "id": "02",
+                      "icon": Icons.language_rounded
+                    },
+                    {
+                      "title": "REST API & Firebase Architecture",
+                      "desc": "Robust backend service integration, OAuth authentication, and real-time Firestore sync.",
+                      "id": "03",
+                      "icon": Icons.cloud_sync_rounded
+                    },
+                    {
+                      "title": "Maps & GPS Tracking",
+                      "desc": "Turn-by-turn navigation, location tracking, and real-time logistics workflow integration.",
+                      "id": "04",
+                      "icon": Icons.map_rounded
+                    },
+                    {
+                      "title": "Store Deployment & CI/CD",
+                      "desc": "End-to-end Google Play Store & Apple App Store publishing, signing & release builds.",
+                      "id": "05",
+                      "icon": Icons.rocket_launch_rounded
+                    },
+                    {
+                      "title": "App Optimization & Refactoring",
+                      "desc": "Performance profiling, bug fixing, state management migration, and legacy code upgrades.",
+                      "id": "06",
+                      "icon": Icons.speed_rounded
+                    },
+                  ];
+
+                  return Wrap(
+                    spacing: 20,
+                    runSpacing: 20,
+                    children: services.map((service) {
+                      return SizedBox(
+                        width: cardWidth,
+                        child: _buildServiceCard(
+                          context,
+                          service["title"] as String,
+                          service["desc"] as String,
+                          service["id"] as String,
+                          service["icon"] as IconData,
+                        ),
+                      );
+                    }).toList(),
                   );
                 },
               ),
@@ -60,31 +97,45 @@ class ServicesSection extends StatelessWidget {
     );
   }
 
-  Widget _buildServiceCard(BuildContext context, String title, String id) {
+  Widget _buildServiceCard(BuildContext context, String title, String desc, String id, IconData icon) {
     return Container(
-      padding: const EdgeInsets.all(32),
+      padding: const EdgeInsets.all(28),
       decoration: BoxDecoration(
-        color: AppColors.primaryBackground,
-        borderRadius: BorderRadius.circular(4),
+        color: AppColors.surfaceDark,
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            id,
-            style: AppTextStyles.heading(context, fontSize: 16, color: AppColors.accent).copyWith(
-              letterSpacing: 2.0,
-              fontWeight: FontWeight.bold,
-            ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: AppColors.accent.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Icon(icon, color: AppColors.accent, size: 22),
+              ),
+              Text(
+                id,
+                style: AppTextStyles.heading(context, fontSize: 16, color: AppColors.textMuted).copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
           ),
+          const SizedBox(height: 20),
           Text(
-            title.toUpperCase(),
-            style: AppTextStyles.heading(context, fontSize: 18, color: AppColors.textPrimary).copyWith(
-              letterSpacing: 1.0,
-              fontWeight: FontWeight.bold,
-            ),
+            title,
+            style: AppTextStyles.heading(context, fontSize: 18),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            desc,
+            style: AppTextStyles.body(fontSize: 14, color: AppColors.textSecondary),
           ),
         ],
       ),
